@@ -1348,6 +1348,43 @@ img {
 .preview-page.open .preview-only-field {
     display: block;
 }
+/* ===== 3D 預覽區域放大 ===== */
+
+.preview-stage {
+    min-height: calc(100vh - 72px);
+}
+
+/* 桌面版 3D 預覽區 */
+.scene {
+    width: min(96%, 900px);
+    height: min(72vh, 680px);
+    min-height: 480px;
+    flex: 0 0 auto;
+    position: relative;
+    overflow: visible;
+}
+
+/* 預覽區與提示文字保持約 2cm 間距 */
+.drag-hint {
+    margin-top: 2cm;
+}
+
+/* 手機版 */
+@media (max-width: 800px) {
+    .preview-stage {
+        min-height: auto;
+    }
+
+    .scene {
+        width: 100%;
+        height: min(58vh, 460px);
+        min-height: 360px;
+    }
+
+    .drag-hint {
+        margin-top: 2cm;
+    }
+}
   </style>
  </head>
  <body>
@@ -2932,6 +2969,22 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 container.appendChild(renderer.domElement);
+// 預覽區尺寸改變時，自動調整 Three.js 畫面
+const resizeObserver = new ResizeObserver(() => {
+
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    if (!width || !height) return;
+
+    renderer.setSize(width, height);
+
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+
+});
+
+resizeObserver.observe(container);
 
 // 建立燈光
 const ambientLight = new THREE.AmbientLight(0xffffff, 2);
@@ -3083,8 +3136,8 @@ const cameraUp = new THREE.Vector3(0, 1, 0)
     .applyQuaternion(camera.quaternion);
 
 const viewOffset = cameraRight.clone()
-    .multiplyScalar(-maxDimension * 0.30)
-    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.14));
+    .multiplyScalar(-maxDimension * 0.40)
+    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.2));
 
 camera.position.add(viewOffset);
 controls.target.add(viewOffset);
