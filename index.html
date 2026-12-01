@@ -1340,6 +1340,14 @@ img {
         grid-template-columns: 1fr 1fr;
     }
 }
+/* 包裝主色與上傳圖片只在 3D 預覽頁顯示 */
+.preview-only-field {
+    display: none;
+}
+
+.preview-page.open .preview-only-field {
+    display: block;
+}
   </style>
  </head>
  <body>
@@ -1609,7 +1617,7 @@ img {
    		min="1"
         >
       </div>
-      <div class="field">
+      <div class="field preview-only-field">
        <label>
         包裝主色
        </label>
@@ -1688,7 +1696,7 @@ img {
 </div>
       </div>
       <!-- 品牌圖片上傳 -->
-	   <div class="field">
+	   <div class="field preview-only-field">
     	<label for="logoUpload">上傳品牌圖片</label>
         <input type="file" id="logoUpload" accept="image/*">
         <small class="upload-hint">
