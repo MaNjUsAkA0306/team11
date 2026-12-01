@@ -2040,11 +2040,11 @@ img {
 
     /* 型態轉換步驟放在預覽區最上方 */
     .animation-steps {
-        order: 0;
-        width: 100%;
-        margin: 0 auto 4px;
-        padding: 6px;
-    }
+    order: 0;
+    width: 100%;
+    margin: 4px auto 0;
+    padding: 6px;
+}
 
     .animation-step-list {
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2058,12 +2058,17 @@ img {
 
     /* 四個操作按鈕縮小間距 */
     .stage-actions {
-        order: 2;
-        gap: 6px;
-        margin: 4px auto 0;
-        padding: 0;
-        flex-wrap: wrap;
-    }
+    order: 0;
+    gap: 6px;
+    margin: 4px auto;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+.stage-actions button {
+    padding: 7px 10px;
+    font-size: 11px;
+}
 
     .stage-actions button {
         padding: 7px 10px;
