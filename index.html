@@ -2040,7 +2040,7 @@ img {
 
     /* 型態轉換步驟放在預覽區最上方 */
     .animation-steps {
-        order: -1;
+        order: 0;
         width: 100%;
         margin: 0 auto 4px;
         padding: 6px;
@@ -2117,7 +2117,44 @@ img {
         min-height: 120px;
     }
 }
+@media (max-width: 800px) {
 
+    /* 型態轉換：恢復原本位置，不再移到頁面最上方 */
+    .animation-steps {
+        order: initial;
+        position: absolute;
+        z-index: 150;
+        margin: 0;
+    }
+
+    /* 標題列固定在最上方，並遮住後方捲動內容 */
+    .preview-header {
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    height: 72px;
+    min-height: 72px;
+    box-sizing: border-box;
+    background: var(--cream);
+}
+
+    /* 3D 預覽區緊貼標題列，不留空隙 */
+    .preview-stage {
+    position: sticky;
+    top: 72px;
+    z-index: 50;
+    background: var(--cream);
+    margin-top: 0;
+}
+
+    /* 避免預覽版面本身產生上方間距 */
+    .preview-layout {
+        margin-top: 0;
+        padding-top: 0;
+        row-gap: 0;
+    }
+
+}
   </style>
  </head>
  <body>
