@@ -3182,7 +3182,7 @@ const cameraUp = new THREE.Vector3(0, 1, 0)
 
 const viewOffset = cameraRight.clone()
     .multiplyScalar(-maxDimension * 0.15)
-    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.04));
+    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.00));
 
 camera.position.add(viewOffset);
 controls.target.add(viewOffset);
