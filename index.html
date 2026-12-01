@@ -1646,13 +1646,10 @@ img {
                 	拖曳滑鼠或手指，可以旋轉查看包裝
             	</p>
             	<div class="stage-actions">
-    <button id="giftViewBtn">
-        型態轉換
-    </button>
-
-    <button id="resetViewBtn">
-        重設角度
-    </button>
+    <button id="logisticsStateBtn">物流狀態</button>
+    <button id="giftStateBtn">禮盒狀態</button>
+    <button id="giftViewBtn">型態轉換</button>
+    <button id="resetViewBtn">重設角度</button>
 </div>
 
 <div class="animation-steps" id="animationSteps">
@@ -2409,10 +2406,13 @@ loader.load(
 
     function (gltf) {
 
-        const model = gltf.scene;
-		modelReference = model;
+    const model = gltf.scene;
+    modelReference = model;
 
-scene3D.add(model);
+    // 模型放大兩倍
+    model.scale.setScalar(2);
+
+    scene3D.add(model);
 
 // 初始化模型顏色
 window.updateGLBColor(currentColor);
@@ -2570,6 +2570,53 @@ function playAnimationStep(stepIndex) {
     );
 }
 
+// 直接切換包裝狀態，不播放轉換動畫
+function setAnimationFrame(frame) {
+
+    if (!animationAction || !mixer) {
+        console.warn('動畫尚未載入');
+        return;
+    }
+
+    // 停止目前的轉換動畫
+    animationPlaying = false;
+
+    // 設定目前與目標幀數
+    currentFrame = frame;
+    targetFrame = frame;
+
+    // 直接跳到指定幀數
+    animationAction.time = (frame - 1) / FPS;
+
+    // 更新模型姿勢
+    mixer.update(0);
+
+    // 清除步驟按鈕的選取狀態
+    document.querySelectorAll('.animation-step-list button')
+        .forEach(button => {
+            button.classList.remove('active');
+        });
+
+    console.log('直接切換至第 ' + frame + ' 幀');
+}
+
+
+// 物流狀態：直接跳到第 1 幀
+document.getElementById('logisticsStateBtn')
+    .addEventListener('click', () => {
+
+        setAnimationFrame(1);
+
+    });
+
+
+// 禮盒狀態：直接跳到第 340 幀
+document.getElementById('giftStateBtn')
+    .addEventListener('click', () => {
+
+        setAnimationFrame(340);
+
+    });
 
 // 型態轉換按鈕：展開或收起步驟選單
 document.getElementById('giftViewBtn').addEventListener('click', () => {
