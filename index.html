@@ -1053,6 +1053,61 @@ img {
         transform: none;
     }
 }
+/* 動畫步驟控制 */
+
+.animation-steps {
+    display: none;
+    width: min(90%, 500px);
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255,255,255,.85);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+}
+
+.animation-steps.show {
+    display: block;
+}
+
+.animation-steps p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.animation-step-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.animation-step-list button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--ink);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.animation-step-list button span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.animation-step-list button.active {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.animation-step-list button.active span {
+    color: white;
+}
   </style>
  </head>
  <body>
@@ -1491,16 +1546,30 @@ img {
                 	拖曳滑鼠或手指，可以旋轉查看包裝
             	</p>
             	<div class="stage-actions">
-                	<button id="shippingViewBtn" class="view-active">
-                    	物流狀態
-                	</button>
-                	<button id="giftViewBtn">
-                    	型態轉換(還沒做呢)
-                	</button>
-                	<button id="resetViewBtn">
-                    	重設角度
-                	</button>
-            	</div>
+    <button id="shippingViewBtn" class="view-active">
+        物流狀態
+    </button>
+    <button id="giftViewBtn">
+        型態轉換
+    </button>
+    <button id="resetViewBtn">
+        重設角度
+    </button>
+</div>
+
+<div class="animation-steps" id="animationSteps">
+    <p>包裝轉換步驟</p>
+
+    <div class="animation-step-list">
+        <button data-step="1">步驟 1 <span>1–60</span></button>
+        <button data-step="2">步驟 2 <span>60–120</span></button>
+        <button data-step="3">步驟 3 <span>120–160</span></button>
+        <button data-step="4">步驟 4 <span>160–180</span></button>
+        <button data-step="5">步驟 5 <span>180–220</span></button>
+        <button data-step="6">步驟 6 <span>220–280</span></button>
+        <button data-step="7">步驟 7 <span>280–340</span></button>
+    </div>
+</div>
         	</div>
         <!-- 右側設定 -->
         	<div class="preview-settings" id="previewSettings">
@@ -2219,6 +2288,23 @@ controls.minDistance = 1;
 controls.maxDistance = 30;
 controls.target.set(0, 0, 0);
 
+// 動畫控制變數
+let mixer = null;
+let animationAction = null;
+let animationEndFrame = 0;
+let animationPlaying = false;
+
+const FPS = 24;
+
+const animationRanges = [
+    { start: 1, end: 60 },
+    { start: 60, end: 120 },
+    { start: 120, end: 160 },
+    { start: 160, end: 180 },
+    { start: 180, end: 220 },
+    { start: 220, end: 280 },
+    { start: 280, end: 340 }
+];
 // 載入 Blender GLB
 const loader = new GLTFLoader();
 
@@ -2230,6 +2316,32 @@ loader.load(
         const model = gltf.scene;
 
         scene3D.add(model);
+// 建立動畫控制器
+mixer = new THREE.AnimationMixer(model);
+
+console.log('GLB 動畫數量：', gltf.animations.length);
+
+gltf.animations.forEach((clip, index) => {
+    console.log(
+        `動畫 ${index + 1}：`,
+        clip.name,
+        '長度：',
+        clip.duration,
+        '秒'
+    );
+});
+
+if (gltf.animations.length > 0) {
+
+    animationAction = mixer.clipAction(gltf.animations[0]);
+
+    animationAction.setLoop(THREE.LoopOnce, 1);
+    animationAction.clampWhenFinished = true;
+
+    animationAction.play();
+    animationAction.paused = true;
+
+}
 
         // 自動計算模型大小與中心
         const bounds = new THREE.Box3().setFromObject(model);
@@ -2278,7 +2390,42 @@ loader.load(
         console.error('模型載入失敗：', error);
     }
 );
+// 播放指定步驟
+function playAnimationStep(stepIndex) {
 
+    if (!animationAction || !mixer) {
+        console.warn('目前沒有可播放的動畫');
+        return;
+    }
+
+    const range = animationRanges[stepIndex];
+
+    const startTime = (range.start - 1) / FPS;
+    const endTime = (range.end - 1) / FPS;
+
+    animationEndFrame = range.end;
+    animationPlaying = true;
+
+    animationAction.reset();
+    animationAction.play();
+
+    animationAction.time = startTime;
+    animationAction.paused = false;
+
+    mixer.update(0);
+
+    document.querySelectorAll('.animation-step-list button')
+        .forEach(button => {
+            button.classList.toggle(
+                'active',
+                Number(button.dataset.step) === stepIndex + 1
+            );
+        });
+
+    console.log(
+        `播放步驟 ${stepIndex + 1}：Frame ${range.start}–${range.end}`
+    );
+}
 // 畫面大小改變時同步調整
 const resizeObserver = new ResizeObserver(() => {
 
@@ -2300,17 +2447,68 @@ resizeObserver.observe(container);
 document.getElementById('resetViewBtn').addEventListener('click', () => {
     controls.reset();
 });
+// 展開與收起動畫步驟
+document.getElementById('giftViewBtn').addEventListener('click', () => {
+
+    const panel = document.getElementById('animationSteps');
+
+    panel.classList.toggle('show');
+
+});
+
+// 點擊七個步驟
+document.querySelectorAll('.animation-step-list button')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const stepIndex = Number(button.dataset.step) - 1;
+
+            playAnimationStep(stepIndex);
+
+        });
+
+    });
 
 // 持續渲染
 const clock = new THREE.Clock();
 
 function animate() {
+
     requestAnimationFrame(animate);
+
+    const delta = clock.getDelta();
 
     controls.update();
 
+    if (mixer && animationAction && animationPlaying) {
+
+        const endTime = (animationEndFrame - 1) / FPS;
+
+        const remaining = Math.max(
+            0,
+            endTime - animationAction.time
+        );
+
+        mixer.update(Math.min(delta, remaining));
+
+        if (animationAction.time >= endTime - 0.0001) {
+
+            animationAction.time = endTime;
+            animationAction.paused = true;
+
+            mixer.update(0);
+
+            animationPlaying = false;
+
+        }
+
+    }
+
     renderer.render(scene3D, camera);
 }
+
+animate();
 
 animate();
 
