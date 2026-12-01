@@ -2117,6 +2117,7 @@ function updatePreview() {
     const color = currentColor;
 
     box3D.style.setProperty('--box-color', color);
+	window.updateGLBColor?.(color);
 
     // 根據顏色調整側面明暗
     box3D.style.setProperty(
@@ -2364,11 +2365,30 @@ controls.target.set(0, 0, 0);
 // 動畫控制變數
 let mixer = null;
 let animationAction = null;
-
+let modelReference = null;
 let currentFrame = 1;
 let targetFrame = 1;
 let animationDirection = 1;
 let animationPlaying = false;
+
+window.updateGLBColor = (color) => {
+ if (!modelReference) return;
+
+ modelReference.traverse((child) => {
+  if (!child.isMesh) return;
+
+  const materials = Array.isArray(child.material)
+   ? child.material
+   : [child.material];
+
+  materials.forEach((material) => {
+   if (material.name === 'Exterior') {
+    material.color.set(color);
+    material.needsUpdate = true;
+   }
+  });
+ });
+};
 
 const FPS = 24;
 
@@ -2390,8 +2410,12 @@ loader.load(
     function (gltf) {
 
         const model = gltf.scene;
+		modelReference = model;
 
 scene3D.add(model);
+
+// 初始化模型顏色
+window.updateGLBColor(currentColor);
 
 // 建立動畫控制器
 mixer = new THREE.AnimationMixer(model);
