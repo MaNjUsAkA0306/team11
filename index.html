@@ -1158,6 +1158,63 @@ img {
 .animation-step-list button.active span {
     color: white;
 }
+/* 型態轉換步驟選單位置 */
+.preview-stage {
+    display: flex;
+    flex-direction: column;
+}
+
+.stage-actions {
+    order: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    z-index: 2;
+}
+
+.animation-steps {
+    order: 2;
+    position: relative;
+    width: min(90%, 520px);
+    margin: 15px auto 0;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.animation-step-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.animation-step-list button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    line-height: 1.5;
+}
+
+.animation-step-list button.active {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+@media (max-width: 800px) {
+    .animation-steps {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .animation-step-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
   </style>
  </head>
  <body>
@@ -1596,10 +1653,6 @@ img {
                 	拖曳滑鼠或手指，可以旋轉查看包裝
             	</p>
             	<div class="stage-actions">
-    <button id="shippingViewBtn" class="view-active">
-        物流狀態
-    </button>
-
     <button id="giftViewBtn">
         型態轉換
     </button>
@@ -1613,14 +1666,14 @@ img {
     <p>包裝轉換步驟</p>
 
     <div class="animation-step-list">
-        <button data-step="0">步驟 1 <span>60 幀</span></button>
-        <button data-step="1">步驟 2 <span>120 幀</span></button>
-        <button data-step="2">步驟 3 <span>160 幀</span></button>
-        <button data-step="3">步驟 4 <span>180 幀</span></button>
-        <button data-step="4">步驟 5 <span>220 幀</span></button>
-        <button data-step="5">步驟 6 <span>280 幀</span></button>
-        <button data-step="6">步驟 7 <span>340 幀</span></button>
-    </div>
+    <button data-step="0">步驟 1｜物流箱狀態</button>
+    <button data-step="1">步驟 2｜開始展開</button>
+    <button data-step="2">步驟 3｜側邊結構展開</button>
+    <button data-step="3">步驟 4｜包裝完全攤平</button>
+    <button data-step="4">步驟 5｜開始重新摺合</button>
+    <button data-step="5">步驟 6｜禮盒結構成形</button>
+    <button data-step="6">步驟 7｜完成禮盒</button>
+</div>
 </div>
 </div> <!-- 結束左側 preview-stage -->
         <!-- 右側設定 -->
@@ -2215,18 +2268,6 @@ document.getElementById('shippingViewBtn').addEventListener('click', () => {
 
 });
 
-/* 重設角度 */
-
-document.getElementById('resetViewBtn').addEventListener('click', () => {
-
-    rotateX = -20;
-    rotateY = -35;
-
-    updateRotation();
-
-});
-
-
 /* 整理客製需求 */
 
 document.getElementById('quoteBtn').addEventListener('click', () => {
@@ -2436,6 +2477,10 @@ camera.updateProjectionMatrix();
 controls.target.set(0, 0, 0);
 controls.update();
 controls.saveState();
+// 重設 Three.js 模型視角
+document.getElementById('resetViewBtn').addEventListener('click', () => {
+    controls.reset();
+});
 
         console.log('Blender 模型載入成功！');
         console.log('模型動畫數量：', gltf.animations.length);
@@ -2457,7 +2502,8 @@ controls.saveState();
 );
 
 
-// 播放指定步驟：從目前幀數移動到目標幀數
+
+// 播放指定步驟
 function playAnimationStep(stepIndex) {
 
     if (!animationAction || !mixer) {
@@ -2472,10 +2518,9 @@ function playAnimationStep(stepIndex) {
         return;
     }
 
-    // 設定目標幀數，不重設目前幀數
+    // 從目前幀數播放到指定幀數
     targetFrame = target;
 
-    // 判斷播放方向
     if (targetFrame > currentFrame) {
         animationDirection = 1;
     } else if (targetFrame < currentFrame) {
@@ -2484,10 +2529,9 @@ function playAnimationStep(stepIndex) {
         animationPlaying = false;
     }
 
-    // 開始播放
     animationPlaying = targetFrame !== currentFrame;
 
-    // 標示目前選擇的步驟
+    // 更新目前選取的步驟
     document.querySelectorAll('.animation-step-list button')
         .forEach(button => {
             button.classList.toggle(
@@ -2502,7 +2546,7 @@ function playAnimationStep(stepIndex) {
 }
 
 
-// 展開與收起動畫步驟
+// 型態轉換按鈕：展開或收起步驟選單
 document.getElementById('giftViewBtn').addEventListener('click', () => {
 
     document.getElementById('animationSteps')
