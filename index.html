@@ -2694,10 +2694,11 @@ img {
     <button data-step="0">步驟 1｜物流箱狀態</button>
     <button data-step="1">步驟 2｜開始展開</button>
     <button data-step="2">步驟 3｜側邊結構展開</button>
-    <button data-step="3">步驟 4｜包裝完全攤平</button>
-    <button data-step="4">步驟 5｜開始重新摺合</button>
-    <button data-step="5">步驟 6｜禮盒結構成形</button>
-    <button data-step="6">步驟 7｜完成禮盒</button>
+    <button data-step="3">步驟 4｜包裝翻轉</button>
+    <button data-step="3">步驟 5｜包裝完全攤平</button>
+    <button data-step="4">步驟 6｜開始重新摺合</button>
+    <button data-step="5">步驟 7｜禮盒結構成形</button>
+    <button data-step="6">步驟 8｜完成禮盒</button>
 </div>
 </div>
 </div> <!-- 結束左側 preview-stage -->
@@ -3992,6 +3993,7 @@ const FPS = 24;
 
 // 每個步驟的播放幀數範圍
 const stepTargets = [
+	1,
     60,
     120,
     160,
