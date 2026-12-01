@@ -1671,6 +1671,44 @@ img {
         height: 145px;
     }
 }
+  /* ===== 放大 3D 包裝預覽區 ===== */
+
+.preview-stage {
+    justify-content: flex-start;
+    padding-top: 55px;
+    padding-bottom: 25px;
+}
+
+/* 3D 模型顯示區 */
+.scene {
+    width: min(94%, 900px);
+    height: min(72vh, 680px);
+    min-height: 480px;
+    flex-shrink: 0;
+}
+
+/* 縮短模型與操作說明的距離 */
+.drag-hint {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+/* 手機版 */
+@media (max-width: 800px) {
+    .preview-stage {
+        padding: 45px 15px 20px;
+    }
+
+    .scene {
+        width: 100%;
+        height: min(55vh, 460px);
+        min-height: 340px;
+    }
+
+    .drag-hint {
+        margin-top: 15px;
+    }
+}
   </style>
  </head>
  <body>
