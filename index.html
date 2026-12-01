@@ -1671,6 +1671,276 @@ img {
         height: 145px;
     }
 }
+/* 修正 RGB / HSV hidden 顯示問題 */
+#rgbControls[hidden],
+#hsvControls[hidden] {
+    display: none !important;
+}
+
+/* =====================================
+   整合調整：手機版、3D預覽、步驟選單
+===================================== */
+
+/* 手機版首頁導覽列 */
+@media (max-width: 800px) {
+    .nav {
+        gap: 8px;
+        padding: 0 14px;
+    }
+
+    .brand-group {
+        gap: 7px;
+        min-width: 0;
+    }
+
+    .logo {
+        width: 42px;
+        height: auto;
+    }
+
+    .brand {
+        font-size: 18px;
+        letter-spacing: .08em;
+        white-space: nowrap;
+    }
+
+    .brand small {
+        font-size: 7px;
+        letter-spacing: .08em;
+        white-space: nowrap;
+    }
+
+    .navbtn {
+        padding: 10px 11px;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .hero {
+        padding: 38px 6%;
+        gap: 24px;
+    }
+
+    .hero h1 {
+        font-size: clamp(30px, 8vw, 40px);
+        line-height: 1.25;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .hero-art {
+        height: 260px;
+    }
+}
+
+
+/* =====================================
+   桌面版 3D 預覽固定區
+===================================== */
+
+@media (min-width: 801px) {
+
+    .preview-layout {
+        align-items: start;
+    }
+
+    .preview-stage {
+        position: sticky;
+        top: 72px;
+
+        height: calc(100vh - 72px);
+        min-height: 0;
+
+        padding: 52px 18px 14px;
+
+        justify-content: flex-start;
+        overflow: visible;
+    }
+
+    .scene {
+        width: min(96%, 760px);
+        height: min(42vh, 390px);
+        min-height: 260px;
+
+        flex: 0 0 auto;
+    }
+
+    .drag-hint {
+        margin-top: 10px;
+    }
+
+    /* 操作按鈕排在步驟選單上方 */
+    .stage-actions {
+        order: 1;
+        margin-top: 12px;
+        flex: 0 0 auto;
+    }
+
+    .animation-steps {
+        order: 2;
+
+        width: min(95%, 600px);
+        margin: 12px auto 0;
+        padding: 12px;
+        flex: 0 0 auto;
+    }
+
+    /* 七個步驟：四欄兩排 */
+    .animation-step-list {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .animation-step-list button {
+        padding: 8px 7px;
+        font-size: 11px;
+        line-height: 1.4;
+        text-align: center;
+    }
+}
+
+
+/* =====================================
+   手機版 3D 預覽固定區
+===================================== */
+
+@media (max-width: 800px) {
+
+    .preview-layout {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .preview-stage {
+        position: sticky;
+        top: 62px;
+        z-index: 5;
+
+        height: 45vh;
+        min-height: 320px;
+        max-height: 390px;
+
+        padding: 30px 10px 8px;
+
+        justify-content: flex-start;
+        overflow: visible;
+    }
+
+    .scene {
+        width: 100%;
+        height: 125px;
+        min-height: 125px;
+        max-height: 155px;
+        flex: 0 0 auto;
+        transform: none;
+    }
+
+    /* 手機版不顯示多餘提示，保留模型空間 */
+    .drag-hint {
+        display: none;
+    }
+
+    .stage-actions {
+        order: 1;
+        gap: 5px;
+        margin-top: 5px;
+        flex: 0 0 auto;
+    }
+
+    .stage-actions button {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .animation-steps {
+        order: 2;
+
+        width: 100%;
+        margin: 7px auto 0;
+        padding: 8px;
+        flex: 0 0 auto;
+    }
+
+    /* 手機版七個步驟：兩欄四排 */
+    .animation-step-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 5px;
+    }
+
+    .animation-step-list button {
+        padding: 6px 5px;
+        font-size: 10px;
+        line-height: 1.35;
+        text-align: center;
+    }
+
+    .preview-settings {
+        padding: 20px 16px;
+    }
+}
+
+
+/* =====================================
+   手機版自訂顏色面板
+===================================== */
+
+@media (max-width: 600px) {
+
+    .color-picker-panel {
+        position: fixed;
+
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        transform: none;
+
+        width: 100%;
+        height: 66dvh;
+        max-height: 66dvh;
+
+        overflow-y: auto;
+
+        border-radius: 16px 16px 0 0;
+
+        padding: 12px 16px 24px;
+
+        box-shadow: 0 -8px 30px rgba(0,0,0,.25);
+    }
+
+    .picker-main {
+        padding: 0 0 8px;
+    }
+
+    .color-wheel {
+        width: min(210px, 55vw);
+        height: min(210px, 55vw);
+    }
+
+    .sv-area {
+        width: 125px;
+        height: 125px;
+    }
+
+    .picker-header {
+        margin-bottom: 10px;
+    }
+
+    .picker-row {
+        margin-top: 8px;
+    }
+
+    .color-values {
+        margin-top: 8px;
+    }
+
+    .picker-footer {
+        margin-top: 12px;
+    }
+}
 
   </style>
  </head>
@@ -3577,9 +3847,11 @@ const maxDimension = Math.max(size.x, size.y, size.z);
 controls.minDistance = maxDimension * 0.3;
 controls.maxDistance = maxDimension * 10;
 
-const distance = maxDimension / (
-    2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-) / 2;
+const distance = (
+    maxDimension / (
+        2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+    ) / 2
+) / 0.75;
 
 
 // 自動調整相機距離與預覽位置 
