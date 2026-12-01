@@ -767,6 +767,9 @@ img {
     height: 200px;
     object-fit: cover;
 }
+.preview-hint {
+    display: none;
+}
 /* =========================
    預覽按鈕
 ========================= */
@@ -2174,6 +2177,10 @@ img {
     }
 
 }
+/* 進入 3D 預覽時，隱藏主頁的預覽按鈕 */
+#previewPage.open #openPreviewBtn {
+    display: none;
+}
   </style>
  </head>
  <body>
@@ -2558,7 +2565,7 @@ img {
         	<span>預覽我的包裝</span>
         	<span>↗</span>
     	</button>
-    	<p>點擊後進入3D包裝預覽，可旋轉查看不同角度</p>
+    	<p class="preview-hint">點擊後進入3D包裝預覽，可旋轉查看不同角度</p>
 	</div>
       <div class="estimate">
        <div>
@@ -2895,28 +2902,20 @@ let uploadedImageURL = null;
 /* 開啟 3D 預覽 */
 
 document.getElementById('openPreviewBtn').addEventListener('click', () => {
-
     previewPage.classList.add('open');
-
-    // 把原本的設定區移到右側
+    document.getElementById('openPreviewBtn').style.display = 'none';
     settingsPlaceholder.appendChild(config);
-
     updatePreview();
-
     window.scrollTo(0, 0);
-
 });
 
 
 /* 關閉預覽 */
 
 document.getElementById('closePreviewBtn').addEventListener('click', () => {
-
     previewPage.classList.remove('open');
-
-    // 把設定區放回原本位置
     document.querySelector('.customizer').appendChild(config);
-
+    document.getElementById('openPreviewBtn').style.display = '';
 });
 
 
