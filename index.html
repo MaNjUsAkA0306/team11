@@ -3181,8 +3181,8 @@ const cameraUp = new THREE.Vector3(0, 1, 0)
     .applyQuaternion(camera.quaternion);
 
 const viewOffset = cameraRight.clone()
-    .multiplyScalar(-maxDimension * 0.40)
-    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.2));
+    .multiplyScalar(-maxDimension * 0.15)
+    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.04));
 
 camera.position.add(viewOffset);
 controls.target.add(viewOffset);
