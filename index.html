@@ -1418,6 +1418,259 @@ img {
         max-height: calc(100dvh - 32px);
     }
 }
+/* ===== Blender 風格色彩選擇器 ===== */
+
+.color-picker-panel {
+    position: fixed;
+    z-index: 9999;
+
+    top: 50%;
+    right: 24px;
+    left: auto;
+    transform: translateY(-50%);
+
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    background: #303030;
+    color: #eeeeee;
+
+    border: 1px solid #505050;
+    border-radius: 10px;
+
+    padding: 16px;
+
+    box-shadow: 0 12px 40px rgba(0,0,0,.35);
+}
+
+.color-picker-panel[hidden] {
+    display: none !important;
+}
+
+.picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.picker-header strong {
+    color: #ffffff;
+}
+
+.picker-header button {
+    background: #454545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+/* 圓盤區域 */
+
+.picker-main {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 20px;
+}
+
+.color-wheel {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    flex-shrink: 0;
+    touch-action: none;
+    user-select: none;
+}
+
+/* 色相圓環 */
+
+.hue-wheel {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        red,
+        #ffff00,
+        #00ff00,
+        #00ffff,
+        #0000ff,
+        #ff00ff,
+        red
+    );
+
+    cursor: crosshair;
+
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 25px),
+        #000 calc(100% - 24px)
+    );
+
+    mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - 25px),
+        #000 calc(100% - 24px)
+    );
+}
+
+/* 圓環選取點 */
+
+.hue-indicator {
+    position: absolute;
+
+    width: 14px;
+    height: 14px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    box-shadow: 0 0 3px #000;
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* 中央飽和度與明度區 */
+
+.sv-area {
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        linear-gradient(to top, #000, transparent),
+        linear-gradient(to right, #fff, hsl(var(--picker-hue, 32) 100% 50%));
+
+    cursor: crosshair;
+    touch-action: none;
+}
+
+/* 中央選取點 */
+
+.sv-indicator {
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid white;
+    border-radius: 50%;
+
+    box-shadow: 0 0 3px #000;
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* 下方色彩資訊 */
+
+.picker-row {
+    margin-top: 12px;
+}
+
+.picker-row label {
+    color: #cccccc;
+    font-size: 12px;
+}
+
+.picker-buttons {
+    display: flex;
+    gap: 6px;
+    margin-top: 7px;
+}
+
+.picker-buttons button {
+    flex: 1;
+    background: #454545;
+    color: #ddd;
+    border: 1px solid #555;
+    border-radius: 5px;
+    padding: 7px;
+    cursor: pointer;
+}
+
+.picker-buttons button.active {
+    background: #6687a8;
+    color: white;
+    border-color: #8eb6dc;
+}
+
+.color-values {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.color-values label {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.color-picker-panel input[type="number"],
+.color-picker-panel input[type="text"] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    background: #222;
+    color: white;
+
+    border: 1px solid #555;
+    border-radius: 4px;
+
+    padding: 7px;
+}
+
+.picker-footer {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.picker-footer button {
+    flex: 1;
+    padding: 9px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .color-picker-panel {
+        left: 16px;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: auto;
+        max-height: calc(100dvh - 32px);
+    }
+
+    .color-wheel {
+        width: 240px;
+        height: 240px;
+    }
+
+    .sv-area {
+        width: 145px;
+        height: 145px;
+    }
+}
   </style>
  </head>
  <body>
@@ -1718,8 +1971,28 @@ img {
     </div>
 
     <div class="picker-main">
-        <input type="color" id="customColorInput" value="#cda779">
+
+    <!-- 隱藏原本的色彩輸入，保留給 JavaScript 同步 -->
+    <input type="color" id="customColorInput"
+        value="#cda779" hidden>
+
+    <!-- Blender 風格色彩圓盤 -->
+    <div class="color-wheel" id="colorWheel">
+
+        <!-- 色相圓環 -->
+        <div class="hue-wheel" id="hueWheel"></div>
+
+        <!-- 色相選取指示點 -->
+        <div class="hue-indicator" id="hueIndicator"></div>
+
+        <!-- 飽和度與明度選擇區 -->
+        <div class="sv-area" id="svArea">
+            <div class="sv-indicator" id="svIndicator"></div>
+        </div>
+
     </div>
+
+</div>
 
     <div class="picker-row">
         <label>色彩模式</label>
@@ -2181,6 +2454,7 @@ function updateSizeDetails() {
 
 function updateDimensionLabels() {
 
+
     const selectedSize = sizeDetail.value;
 
     // 從規格文字取得外徑
@@ -2493,7 +2767,154 @@ const colorV = document.getElementById('colorV');
 
 let colorMode = 'perceptual';
 let valueMode = 'rgb';
+/* ===== Blender 風格色彩圓盤 ===== */
 
+const hueWheel = document.getElementById('hueWheel');
+const svArea = document.getElementById('svArea');
+
+const hueIndicator = document.getElementById('hueIndicator');
+const svIndicator = document.getElementById('svIndicator');
+
+let pickerHue = 32;
+let pickerSaturation = 41;
+let pickerValue = 80;
+
+
+/* 更新圓盤指示點 */
+
+function updateColorWheelUI() {
+
+    const wheelSize = document.getElementById('colorWheel').clientWidth;
+
+    const center = wheelSize / 2;
+    const radius = center - 13;
+
+    const angle = (pickerHue - 90) * Math.PI / 180;
+
+    const x = center + Math.cos(angle) * radius;
+    const y = center + Math.sin(angle) * radius;
+
+    hueIndicator.style.left = `${x}px`;
+    hueIndicator.style.top = `${y}px`;
+
+    svIndicator.style.left = `${pickerSaturation}%`;
+    svIndicator.style.top = `${100 - pickerValue}%`;
+
+    svArea.style.setProperty('--picker-hue', pickerHue);
+}
+
+
+/* 從 HSV 更新顏色 */
+
+function updateColorFromWheel() {
+
+    const rgb = hsvToRgb(
+        pickerHue,
+        pickerSaturation,
+        pickerValue
+    );
+
+    const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+
+    updateCustomColor(hex);
+
+}
+
+
+/* 更新圓盤數值 */
+
+function syncWheelFromHex(hex) {
+
+    const rgb = hexToRgb(hex);
+    const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+
+    pickerHue = hsv.h;
+    pickerSaturation = hsv.s;
+    pickerValue = hsv.v;
+
+    updateColorWheelUI();
+
+}
+
+
+/* 選擇色相 */
+
+function selectHue(event) {
+
+    const rect = hueWheel.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const dx = event.clientX - centerX;
+    const dy = event.clientY - centerY;
+
+    let angle = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+
+    pickerHue = (angle + 360) % 360;
+
+    updateColorWheelUI();
+    updateColorFromWheel();
+
+}
+
+
+/* 選擇飽和度與明度 */
+
+function selectSV(event) {
+
+    const rect = svArea.getBoundingClientRect();
+
+    pickerSaturation = Math.max(
+        0,
+        Math.min(100, (event.clientX - rect.left) / rect.width * 100)
+    );
+
+    pickerValue = Math.max(
+        0,
+        Math.min(100, 100 - (event.clientY - rect.top) / rect.height * 100)
+    );
+
+    updateColorWheelUI();
+    updateColorFromWheel();
+
+}
+
+
+/* 圓環拖曳 */
+
+hueWheel.addEventListener('pointerdown', event => {
+
+    hueWheel.setPointerCapture(event.pointerId);
+    selectHue(event);
+
+});
+
+hueWheel.addEventListener('pointermove', event => {
+
+    if (hueWheel.hasPointerCapture(event.pointerId)) {
+        selectHue(event);
+    }
+
+});
+
+
+/* 中央色彩區拖曳 */
+
+svArea.addEventListener('pointerdown', event => {
+
+    svArea.setPointerCapture(event.pointerId);
+    selectSV(event);
+
+});
+
+svArea.addEventListener('pointermove', event => {
+
+    if (svArea.hasPointerCapture(event.pointerId)) {
+        selectSV(event);
+    }
+
+});
 
 /* HEX 轉 RGB */
 
@@ -2651,6 +3072,7 @@ function updateColorFields(hex) {
     colorH.value = hsv.h;
     colorS.value = hsv.s;
     colorV.value = hsv.v;
+	syncWheelFromHex(hex);
 
 }
 
