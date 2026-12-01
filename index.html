@@ -3083,7 +3083,7 @@ const cameraUp = new THREE.Vector3(0, 1, 0)
     .applyQuaternion(camera.quaternion);
 
 const viewOffset = cameraRight.clone()
-    .multiplyScalar(-maxDimension * 0.20)
+    .multiplyScalar(-maxDimension * 0.30)
     .add(cameraUp.clone().multiplyScalar(maxDimension * 0.14));
 
 camera.position.add(viewOffset);
