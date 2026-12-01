@@ -2038,37 +2038,42 @@ img {
         font-size: 11px;
     }
 
-    /* 型態轉換步驟放在預覽區最上方 */
-    .animation-steps {
-    order: 0;
+    /* 型態轉換步驟：固定出現在四個操作按鈕下方 */
+.animation-steps {
+    order: 2;
     width: 100%;
     margin: 4px auto 0;
     padding: 6px;
 }
 
-    .animation-step-list {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 5px;
-    }
-
-    .animation-step-list button {
-        padding: 7px 3px;
-        font-size: 11px;
-    }
-
-    /* 四個操作按鈕縮小間距 */
-    .stage-actions {
-    order: 0;
+/* 四個操作按鈕排在步驟選單上方 */
+.stage-actions {
+    order: 1;
     gap: 6px;
-    margin: 4px auto;
+    margin: 4px auto 0;
     padding: 0;
     flex-wrap: wrap;
 }
 
-.stage-actions button {
-    padding: 7px 10px;
+    .animation-step-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.animation-step-list button {
+    padding: 8px 4px;
     font-size: 11px;
 }
+
+    /* 四個操作按鈕縮小間距 */
+    .stage-actions {
+        order: 2;
+        gap: 6px;
+        margin: 4px auto 0;
+        padding: 0;
+        flex-wrap: wrap;
+    }
 
     .stage-actions button {
         padding: 7px 10px;
@@ -2124,13 +2129,22 @@ img {
 }
 @media (max-width: 800px) {
 
-    /* 型態轉換：恢復原本位置，不再移到頁面最上方 */
-    .animation-steps {
-        order: initial;
-        position: absolute;
-        z-index: 150;
-        margin: 0;
-    }
+    /* 型態轉換步驟：固定出現在四個操作按鈕下方 */
+.animation-steps {
+    order: 2;
+    width: 100%;
+    margin: 4px auto 0;
+    padding: 6px;
+}
+
+/* 四個操作按鈕排在步驟選單上方 */
+.stage-actions {
+    order: 1;
+    gap: 6px;
+    margin: 4px auto 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
 
     /* 標題列固定在最上方，並遮住後方捲動內容 */
     .preview-header {
@@ -2691,14 +2705,14 @@ img {
     <p>包裝轉換步驟</p>
 
     <div class="animation-step-list">
-    <button data-step="0">步驟 1｜物流箱狀態</button>
-    <button data-step="1">步驟 2｜開始展開</button>
-    <button data-step="2">步驟 3｜側邊結構展開</button>
-    <button data-step="3">步驟 4｜包裝翻轉</button>
-    <button data-step="3">步驟 5｜包裝完全攤平</button>
-    <button data-step="4">步驟 6｜開始重新摺合</button>
-    <button data-step="5">步驟 7｜禮盒結構成形</button>
-    <button data-step="6">步驟 8｜完成禮盒</button>
+    <button data-step="0" class="active">步驟 0｜初始物流箱</button>
+    <button data-step="1">步驟 1｜開始展開</button>
+    <button data-step="2">步驟 2｜側邊結構展開</button>
+    <button data-step="3">步驟 3｜包裝完全攤平</button>
+    <button data-step="4">步驟 4｜開始重新摺合</button>
+    <button data-step="5">步驟 5｜禮盒結構成形</button>
+    <button data-step="6">步驟 6｜禮盒外型完成</button>
+    <button data-step="7">步驟 7｜完成禮盒</button>
 </div>
 </div>
 </div> <!-- 結束左側 preview-stage -->
@@ -3993,14 +4007,14 @@ const FPS = 24;
 
 // 每個步驟的播放幀數範圍
 const stepTargets = [
-	1,
-    60,
-    120,
-    160,
-    180,
-    220,
-    280,
-    340
+    1,    // 步驟 0：初始物流箱
+    60,   // 步驟 1
+    120,  // 步驟 2
+    160,  // 步驟 3
+    180,  // 步驟 4
+    220,  // 步驟 5
+    280,  // 步驟 6
+    340   // 步驟 7
 ];
 const loader = new GLTFLoader();
 
