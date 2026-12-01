@@ -369,6 +369,138 @@ button,input,select {
     color:var(--ink);
     border-radius:2px
 }
+/* 自訂色票 */
+.custom-swatch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f5ee;
+    border: 1px dashed #899184;
+    color: #536b52;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.custom-swatch span {
+    pointer-events: none;
+}
+
+/* 色彩選擇面板 */
+.color-picker-panel {
+    width: 100%;
+    max-width: 360px;
+    margin-top: 16px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+.color-picker-panel[hidden] {
+    display: none;
+}
+
+.picker-header,
+.picker-row,
+.picker-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.picker-header strong {
+    font-size: 14px;
+}
+
+#closeColorPicker {
+    border: none;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.picker-main input[type="color"] {
+    width: 100%;
+    height: 150px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+}
+
+.picker-row label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.picker-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.picker-buttons button {
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.picker-buttons button.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+}
+
+.color-values {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.color-values label {
+    flex: 1;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.color-values input,
+#colorHex {
+    width: 100%;
+    min-width: 0;
+    margin-top: 5px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    color: var(--ink);
+    background: #fff;
+}
+
+#colorHex {
+    max-width: 120px;
+    margin-top: 0;
+    text-transform: uppercase;
+}
+
+.picker-footer button {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+}
+
+#applyCustomColor {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+}
 .swatches {
     display:flex;
     gap:10px
@@ -1482,15 +1614,78 @@ img {
         包裝主色
        </label>
        <div class="swatches">
-        <button aria-label="牛皮紙色" class="swatch active" data-color="#cda779" style="background:#cda779">
-        </button>
-        <button aria-label="森林綠" class="swatch" data-color="#71836a" style="background:#71836a">
-        </button>
-        <button aria-label="暖橘色" class="swatch" data-color="#d58e68" style="background:#d58e68">
-        </button>
-        <button aria-label="米白色" class="swatch" data-color="#d9c9ae" style="background:#d9c9ae">
-        </button>
-       </div>
+    <button aria-label="牛皮紙色" class="swatch active"
+        data-color="#cda779" style="background:#cda779"></button>
+
+    <button aria-label="森林綠" class="swatch"
+        data-color="#71836a" style="background:#71836a"></button>
+
+    <button aria-label="暖橘色" class="swatch"
+        data-color="#d58e68" style="background:#d58e68"></button>
+
+    <button aria-label="米白色" class="swatch"
+        data-color="#d9c9ae" style="background:#d9c9ae"></button>
+
+    <button type="button" id="customColorBtn"
+        class="swatch custom-swatch" aria-label="自訂顏色">
+        <span>＋</span>
+    </button>
+</div>
+
+<div class="color-picker-panel" id="colorPickerPanel" hidden>
+
+    <div class="picker-header">
+        <strong>自訂包裝顏色</strong>
+        <button type="button" id="closeColorPicker">×</button>
+    </div>
+
+    <div class="picker-main">
+        <input type="color" id="customColorInput" value="#cda779">
+    </div>
+
+    <div class="picker-row">
+        <label>色彩模式</label>
+        <div class="picker-buttons">
+            <button type="button" class="color-mode active"
+                data-mode="perceptual">PERCEPTUAL</button>
+            <button type="button" class="color-mode"
+                data-mode="linear">LINEAR</button>
+        </div>
+    </div>
+
+    <div class="picker-row">
+        <label>色彩格式</label>
+        <div class="picker-buttons">
+            <button type="button" class="value-mode active"
+                data-value="rgb">RGB</button>
+            <button type="button" class="value-mode"
+                data-value="hsv">HSV</button>
+        </div>
+    </div>
+
+    <div id="rgbControls" class="color-values">
+        <label>R <input type="number" id="colorR" min="0" max="255" value="205"></label>
+        <label>G <input type="number" id="colorG" min="0" max="255" value="167"></label>
+        <label>B <input type="number" id="colorB" min="0" max="255" value="121"></label>
+    </div>
+
+    <div id="hsvControls" class="color-values" hidden>
+        <label>H <input type="number" id="colorH" min="0" max="360" value="32"></label>
+        <label>S <input type="number" id="colorS" min="0" max="100" value="41"></label>
+        <label>V <input type="number" id="colorV" min="0" max="100" value="80"></label>
+    </div>
+
+    <div class="picker-row">
+        <label for="colorHex">HEX</label>
+        <input type="text" id="colorHex" value="#CDA779" maxlength="7">
+    </div>
+
+    <div class="picker-footer">
+        <button type="button" id="eyedropperBtn">吸取螢幕顏色</button>
+        <button type="button" id="applyCustomColor">套用顏色</button>
+    </div>
+
+</div>
       </div>
       <!-- 品牌圖片上傳 -->
 	   <div class="field">
@@ -2186,6 +2381,9 @@ document.querySelectorAll('.swatch').forEach(button => {
 
     button.addEventListener('click', () => {
 
+        // 自訂色票只負責開啟選色面板
+        if (button.id === 'customColorBtn') return;
+
         document.querySelectorAll('.swatch').forEach(item => {
             item.classList.remove('active');
         });
@@ -2199,6 +2397,392 @@ document.querySelectorAll('.swatch').forEach(button => {
     });
 
 });
+/* 自訂色彩選擇器 */
+
+const customColorBtn = document.getElementById('customColorBtn');
+const colorPickerPanel = document.getElementById('colorPickerPanel');
+const customColorInput = document.getElementById('customColorInput');
+
+const colorHex = document.getElementById('colorHex');
+
+const colorR = document.getElementById('colorR');
+const colorG = document.getElementById('colorG');
+const colorB = document.getElementById('colorB');
+
+const colorH = document.getElementById('colorH');
+const colorS = document.getElementById('colorS');
+const colorV = document.getElementById('colorV');
+
+let colorMode = 'perceptual';
+let valueMode = 'rgb';
+
+
+/* HEX 轉 RGB */
+
+function hexToRgb(hex) {
+
+    const value = hex.replace('#', '');
+
+    return {
+        r: parseInt(value.substring(0, 2), 16),
+        g: parseInt(value.substring(2, 4), 16),
+        b: parseInt(value.substring(4, 6), 16)
+    };
+
+}
+
+
+/* RGB 轉 HEX */
+
+function rgbToHex(r, g, b) {
+
+    return '#' + [r, g, b]
+        .map(value => Math.round(value)
+        .toString(16).padStart(2, '0'))
+        .join('')
+        .toUpperCase();
+
+}
+
+
+/* RGB 轉 HSV */
+
+function rgbToHsv(r, g, b) {
+
+    r /= 255;
+    g /= 255;
+    b /= 255;
+
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const delta = max - min;
+
+    let h = 0;
+    let s = max === 0 ? 0 : delta / max;
+    let v = max;
+
+    if (delta !== 0) {
+
+        if (max === r) {
+            h = 60 * (((g - b) / delta) % 6);
+        } else if (max === g) {
+            h = 60 * ((b - r) / delta + 2);
+        } else {
+            h = 60 * ((r - g) / delta + 4);
+        }
+
+    }
+
+    if (h < 0) h += 360;
+
+    return {
+        h: Math.round(h),
+        s: Math.round(s * 100),
+        v: Math.round(v * 100)
+    };
+
+}
+
+
+/* HSV 轉 RGB */
+
+function hsvToRgb(h, s, v) {
+
+    s /= 100;
+    v /= 100;
+
+    const c = v * s;
+    const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+    const m = v - c;
+
+    let r = 0;
+    let g = 0;
+    let b = 0;
+
+    if (h < 60) {
+        r = c; g = x;
+    } else if (h < 120) {
+        r = x; g = c;
+    } else if (h < 180) {
+        g = c; b = x;
+    } else if (h < 240) {
+        g = x; b = c;
+    } else if (h < 300) {
+        r = x; b = c;
+    } else {
+        r = c; b = x;
+    }
+
+    return {
+        r: Math.round((r + m) * 255),
+        g: Math.round((g + m) * 255),
+        b: Math.round((b + m) * 255)
+    };
+
+}
+
+
+/* 線性與感知色彩轉換 */
+
+function srgbToLinear(value) {
+
+    value /= 255;
+
+    return value <= 0.04045
+        ? value / 12.92
+        : Math.pow((value + 0.055) / 1.055, 2.4);
+
+}
+
+function linearToSrgb(value) {
+
+    const result = value <= 0.0031308
+        ? value * 12.92
+        : 1.055 * Math.pow(value, 1 / 2.4) - 0.055;
+
+    return Math.round(Math.max(0, Math.min(1, result)) * 255);
+
+}
+
+
+/* 更新所有色彩欄位 */
+
+function updateColorFields(hex) {
+
+    const rgb = hexToRgb(hex);
+    const hsv = rgbToHsv(rgb.r, rgb.g, rgb.b);
+
+    customColorInput.value = hex;
+
+    colorHex.value = hex.toUpperCase();
+
+    if (colorMode === 'linear') {
+
+        colorR.value = srgbToLinear(rgb.r).toFixed(3);
+        colorG.value = srgbToLinear(rgb.g).toFixed(3);
+        colorB.value = srgbToLinear(rgb.b).toFixed(3);
+
+    } else {
+
+        colorR.value = rgb.r;
+        colorG.value = rgb.g;
+        colorB.value = rgb.b;
+
+    }
+
+    colorH.value = hsv.h;
+    colorS.value = hsv.s;
+    colorV.value = hsv.v;
+
+}
+
+
+/* 開啟選色面板 */
+
+customColorBtn.addEventListener('click', () => {
+
+    colorPickerPanel.hidden = !colorPickerPanel.hidden;
+
+    updateColorFields(currentColor);
+
+});
+
+
+/* 關閉選色面板 */
+
+document.getElementById('closeColorPicker')
+    .addEventListener('click', () => {
+
+        colorPickerPanel.hidden = true;
+
+    });
+
+
+/* 切換 LINEAR / PERCEPTUAL */
+
+document.querySelectorAll('.color-mode').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.querySelectorAll('.color-mode')
+            .forEach(item => item.classList.remove('active'));
+
+        button.classList.add('active');
+
+        colorMode = button.dataset.mode;
+
+        updateColorFields(customColorInput.value);
+
+    });
+
+});
+
+
+/* 切換 RGB / HSV */
+
+document.querySelectorAll('.value-mode').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.querySelectorAll('.value-mode')
+            .forEach(item => item.classList.remove('active'));
+
+        button.classList.add('active');
+
+        valueMode = button.dataset.value;
+
+        document.getElementById('rgbControls').hidden = valueMode !== 'rgb';
+        document.getElementById('hsvControls').hidden = valueMode !== 'hsv';
+
+    });
+
+});
+
+
+/* 色彩輸入更新 */
+
+function updateCustomColor(hex) {
+
+    if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
+
+    customColorInput.value = hex;
+
+    updateColorFields(hex);
+
+}
+
+
+/* 色彩方塊 */
+
+customColorInput.addEventListener('input', () => {
+
+    updateCustomColor(customColorInput.value);
+
+});
+
+
+/* HEX 輸入 */
+
+colorHex.addEventListener('change', () => {
+
+    let hex = colorHex.value.trim();
+
+    if (!hex.startsWith('#')) {
+        hex = '#' + hex;
+    }
+
+    if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) {
+        showToast('請輸入正確的 HEX 色碼');
+        updateColorFields(customColorInput.value);
+        return;
+    }
+
+    updateCustomColor(hex);
+
+});
+
+
+/* RGB 輸入 */
+
+function updateFromRgb() {
+
+    let r = Number(colorR.value);
+    let g = Number(colorG.value);
+    let b = Number(colorB.value);
+
+    if (![r, g, b].every(Number.isFinite)) return;
+
+    if (colorMode === 'linear') {
+
+        r = linearToSrgb(r);
+        g = linearToSrgb(g);
+        b = linearToSrgb(b);
+
+    }
+
+    r = Math.max(0, Math.min(255, r));
+    g = Math.max(0, Math.min(255, g));
+    b = Math.max(0, Math.min(255, b));
+
+    updateCustomColor(rgbToHex(r, g, b));
+
+}
+
+[colorR, colorG, colorB].forEach(input => {
+
+    input.addEventListener('change', updateFromRgb);
+
+});
+
+
+/* HSV 輸入 */
+
+function updateFromHsv() {
+
+    const h = Math.max(0, Math.min(360, Number(colorH.value)));
+    const s = Math.max(0, Math.min(100, Number(colorS.value)));
+    const v = Math.max(0, Math.min(100, Number(colorV.value)));
+
+    const rgb = hsvToRgb(h, s, v);
+
+    updateCustomColor(rgbToHex(rgb.r, rgb.g, rgb.b));
+
+}
+
+[colorH, colorS, colorV].forEach(input => {
+
+    input.addEventListener('change', updateFromHsv);
+
+});
+
+
+/* 套用自訂顏色 */
+
+document.getElementById('applyCustomColor')
+    .addEventListener('click', () => {
+
+        currentColor = customColorInput.value.toUpperCase();
+
+        document.querySelectorAll('.swatch').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        customColorBtn.style.background = currentColor;
+        customColorBtn.classList.add('active');
+
+        updatePreview();
+
+        colorPickerPanel.hidden = true;
+
+        showToast('自訂顏色已套用');
+
+    });
+
+
+/* 吸取螢幕顏色 */
+
+document.getElementById('eyedropperBtn')
+    .addEventListener('click', async () => {
+
+        if (!window.EyeDropper) {
+            showToast('目前瀏覽器不支援螢幕取色功能');
+            return;
+        }
+
+        try {
+
+            const eyeDropper = new EyeDropper();
+            const result = await eyeDropper.open();
+
+            updateCustomColor(result.sRGBHex);
+
+        } catch (error) {
+
+            console.log('已取消取色');
+
+        }
+
+    });
 
 
 /* 監聽尺寸、數量、外觀 */
@@ -2466,7 +3050,7 @@ controls.maxDistance = maxDimension * 10;
 
 const distance = maxDimension / (
     2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-);
+) / 2;
 
 
 // 自動調整相機距離與預覽位置 
