@@ -2445,12 +2445,11 @@ const distance = maxDimension / (
 );
 
 
-// 自動調整相機距離與預覽位置
-const zoomFactor = 0.7; 
+// 自動調整相機距離與預覽位置 
 camera.position.set(
-    distance * 1.12,
+    distance * 1.00,
     distance * 0.78,
-    distance * 1.12
+    distance * 1.00
 );
 
 camera.near = Math.max(maxDimension / 1000, 0.001);
