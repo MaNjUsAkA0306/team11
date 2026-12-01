@@ -1108,6 +1108,56 @@ img {
 .animation-step-list button.active span {
     color: white;
 }
+/* 動畫步驟選單 */
+.animation-steps {
+    display: none;
+    margin-top: 12px;
+    padding: 16px;
+    background: var(--cream);
+    border: 1px solid #dce5d8;
+    border-radius: 12px;
+}
+
+.animation-steps.show {
+    display: block;
+}
+
+.animation-steps p {
+    margin: 0 0 12px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.animation-step-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.animation-step-list button {
+    padding: 10px;
+    border: 1px solid #dce5d8;
+    border-radius: 8px;
+    background: white;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.animation-step-list button span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #788477;
+}
+
+.animation-step-list button.active {
+    background: var(--green);
+    color: white;
+}
+
+.animation-step-list button.active span {
+    color: white;
+}
   </style>
  </head>
  <body>
@@ -1549,9 +1599,11 @@ img {
     <button id="shippingViewBtn" class="view-active">
         物流狀態
     </button>
+
     <button id="giftViewBtn">
         型態轉換
     </button>
+
     <button id="resetViewBtn">
         重設角度
     </button>
@@ -1561,16 +1613,15 @@ img {
     <p>包裝轉換步驟</p>
 
     <div class="animation-step-list">
-        <button data-step="1">步驟 1 <span>1–60</span></button>
-        <button data-step="2">步驟 2 <span>60–120</span></button>
-        <button data-step="3">步驟 3 <span>120–160</span></button>
-        <button data-step="4">步驟 4 <span>160–180</span></button>
-        <button data-step="5">步驟 5 <span>180–220</span></button>
-        <button data-step="6">步驟 6 <span>220–280</span></button>
-        <button data-step="7">步驟 7 <span>280–340</span></button>
+        <button data-step="0">步驟 1 <span>60 幀</span></button>
+        <button data-step="1">步驟 2 <span>120 幀</span></button>
+        <button data-step="2">步驟 3 <span>160 幀</span></button>
+        <button data-step="3">步驟 4 <span>180 幀</span></button>
+        <button data-step="4">步驟 5 <span>220 幀</span></button>
+        <button data-step="5">步驟 6 <span>280 幀</span></button>
+        <button data-step="6">步驟 7 <span>340 幀</span></button>
     </div>
 </div>
-        	</div>
         <!-- 右側設定 -->
         	<div class="preview-settings" id="previewSettings">
             	<div id="settingsPlaceholder"></div>
@@ -2291,21 +2342,24 @@ controls.target.set(0, 0, 0);
 // 動畫控制變數
 let mixer = null;
 let animationAction = null;
-let animationEndFrame = 0;
+
+let currentFrame = 1;
+let targetFrame = 1;
+let animationDirection = 1;
 let animationPlaying = false;
 
 const FPS = 24;
 
-const animationRanges = [
-    { start: 1, end: 60 },
-    { start: 60, end: 120 },
-    { start: 120, end: 160 },
-    { start: 160, end: 180 },
-    { start: 180, end: 220 },
-    { start: 220, end: 280 },
-    { start: 280, end: 340 }
+// 每個步驟的目標幀數
+const stepTargets = [
+    60,
+    120,
+    160,
+    180,
+    220,
+    280,
+    340
 ];
-// 載入 Blender GLB
 const loader = new GLTFLoader();
 
 loader.load(
@@ -2315,7 +2369,8 @@ loader.load(
 
         const model = gltf.scene;
 
-        scene3D.add(model);
+scene3D.add(model);
+
 // 建立動畫控制器
 mixer = new THREE.AnimationMixer(model);
 
@@ -2331,6 +2386,7 @@ gltf.animations.forEach((clip, index) => {
     );
 });
 
+// 設定第一個動畫
 if (gltf.animations.length > 0) {
 
     animationAction = mixer.clipAction(gltf.animations[0]);
@@ -2338,39 +2394,49 @@ if (gltf.animations.length > 0) {
     animationAction.setLoop(THREE.LoopOnce, 1);
     animationAction.clampWhenFinished = true;
 
+    // 停在第一幀，等待使用者操作
     animationAction.play();
     animationAction.paused = true;
 
+    currentFrame = 1;
+    targetFrame = 1;
+
+    animationAction.time = 0;
+    mixer.update(0);
 }
 
-        // 自動計算模型大小與中心
-        const bounds = new THREE.Box3().setFromObject(model);
-        const center = bounds.getCenter(new THREE.Vector3());
-        const size = bounds.getSize(new THREE.Vector3());
+// 自動計算模型大小與中心
+const bounds = new THREE.Box3().setFromObject(model);
+const center = bounds.getCenter(new THREE.Vector3());
+const size = bounds.getSize(new THREE.Vector3());
 
-        model.position.sub(center);
+model.position.sub(center);
 
-        // 自動調整相機距離
-        const maxDimension = Math.max(size.x, size.y, size.z);
-		controls.minDistance = maxDimension * 0.3;
-		controls.maxDistance = maxDimension * 10;
-        const distance = maxDimension / (
-            2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-        );
+// 自動調整相機距離
+const maxDimension = Math.max(size.x, size.y, size.z);
 
-        camera.position.set(
-            distance * 1.3,
-            distance * 0.9,
-            distance * 1.3
-        );
+controls.minDistance = maxDimension * 0.3;
+controls.maxDistance = maxDimension * 10;
 
-        camera.near = Math.max(maxDimension / 1000, 0.001);
-        camera.far = maxDimension * 100;
-        camera.updateProjectionMatrix();
+const distance = maxDimension / (
+    2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
+);
 
-        controls.target.set(0, 0, 0);
-        controls.update();
-		controls.saveState();
+camera.position.set(
+    distance * 1.3,
+    distance * 0.9,
+    distance * 1.3
+);
+
+camera.near = Math.max(maxDimension / 1000, 0.001);
+camera.far = maxDimension * 100;
+camera.updateProjectionMatrix();
+
+controls.target.set(0, 0, 0);
+controls.update();
+controls.saveState();
+
+console.log('Blender 模型載入成功！');
 
         console.log('Blender 模型載入成功！');
         console.log('模型動畫數量：', gltf.animations.length);
@@ -2394,31 +2460,87 @@ if (gltf.animations.length > 0) {
 function playAnimationStep(stepIndex) {
 
     if (!animationAction || !mixer) {
-        console.warn('目前沒有可播放的動畫');
+        console.warn('動畫尚未載入');
+        return;
+    }
+
+    // 設定目標幀數
+    targetFrame = stepTargets[stepIndex];
+
+    // 判斷播放方向
+    if (targetFrame > currentFrame) {
+        animationDirection = 1;
+    } else if (targetFrame < currentFrame) {
+        animationDirection = -1;
+    } else {
+        return;
+    }
+
+    animationPlaying = true;
+// 展開或收合動畫步驟
+document.getElementById('giftViewBtn').addEventListener('click', () => {
+
+    document.getElementById('animationSteps')
+        .classList.toggle('show');
+
+});
+
+// 點擊步驟按鈕
+document.querySelectorAll('.animation-step-list button')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const stepIndex = Number(button.dataset.step);
+
+            playAnimationStep(stepIndex);
+
+        });
+
+    });
+    // 標示目前選擇的步驟
+    document.querySelectorAll('.animation-step-list button')
+        .forEach(button => {
+            button.classList.toggle(
+                'active',
+                Number(button.dataset.step) === stepIndex
+            );
+        });
+}
+// 播放指定步驟
+function playAnimationStep(stepIndex) {
+
+    if (!animationAction || !mixer) {
+        console.warn('動畫尚未載入');
         return;
     }
 
     const range = animationRanges[stepIndex];
 
-    const startTime = (range.start - 1) / FPS;
-    const endTime = (range.end - 1) / FPS;
+    if (!range) return;
 
-    animationEndFrame = range.end;
+    // 設定播放起點與終點
+    currentFrame = range.start;
+    targetFrame = range.end;
+    animationDirection = 1;
+
     animationPlaying = true;
 
+    // 從指定幀數開始播放
     animationAction.reset();
     animationAction.play();
 
-    animationAction.time = startTime;
-    animationAction.paused = false;
+    animationAction.paused = true;
+    animationAction.time = (currentFrame - 1) / FPS;
 
     mixer.update(0);
 
+    // 標示目前選擇的步驟
     document.querySelectorAll('.animation-step-list button')
         .forEach(button => {
             button.classList.toggle(
                 'active',
-                Number(button.dataset.step) === stepIndex + 1
+                Number(button.dataset.step) === stepIndex
             );
         });
 
@@ -2426,27 +2548,6 @@ function playAnimationStep(stepIndex) {
         `播放步驟 ${stepIndex + 1}：Frame ${range.start}–${range.end}`
     );
 }
-// 畫面大小改變時同步調整
-const resizeObserver = new ResizeObserver(() => {
-
-    const width = container.clientWidth;
-    const height = container.clientHeight;
-
-    if (!width || !height) return;
-
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(width, height);
-
-});
-
-resizeObserver.observe(container);
-
-// 重設視角
-document.getElementById('resetViewBtn').addEventListener('click', () => {
-    controls.reset();
-});
 // 展開與收起動畫步驟
 document.getElementById('giftViewBtn').addEventListener('click', () => {
 
@@ -2479,36 +2580,31 @@ function animate() {
 
     const delta = clock.getDelta();
 
-    controls.update();
+    // 動畫播放控制
+if (animationPlaying && animationAction && mixer) {
 
-    if (mixer && animationAction && animationPlaying) {
+    currentFrame += delta * FPS * animationDirection;
 
-        const endTime = (animationEndFrame - 1) / FPS;
-
-        const remaining = Math.max(
-            0,
-            endTime - animationAction.time
-        );
-
-        mixer.update(Math.min(delta, remaining));
-
-        if (animationAction.time >= endTime - 0.0001) {
-
-            animationAction.time = endTime;
-            animationAction.paused = true;
-
-            mixer.update(0);
-
-            animationPlaying = false;
-
-        }
-
+    // 判斷是否到達目標幀數
+    if (
+        (animationDirection === 1 && currentFrame >= targetFrame) ||
+        (animationDirection === -1 && currentFrame <= targetFrame)
+    ) {
+        currentFrame = targetFrame;
+        animationPlaying = false;
     }
+
+    // 更新模型動畫時間
+    animationAction.time = (currentFrame - 1) / FPS;
+
+    // 更新模型姿勢
+    mixer.update(0);
+}
+
+    controls.update();
 
     renderer.render(scene3D, camera);
 }
-
-animate();
 
 animate();
 
