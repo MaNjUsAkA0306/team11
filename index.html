@@ -1385,6 +1385,39 @@ img {
         margin-top: 2cm;
     }
 }
+/* 自訂色彩面板：固定浮動，不受設定欄高度限制 */
+.color-picker-panel {
+    position: fixed;
+    z-index: 9999;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+
+    width: min(360px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+
+    margin: 0;
+    box-sizing: border-box;
+
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+}
+
+.color-picker-panel[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .color-picker-panel {
+        left: 16px;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: auto;
+        max-height: calc(100dvh - 32px);
+    }
+}
   </style>
  </head>
  <body>
@@ -2690,9 +2723,21 @@ function updateCustomColor(hex) {
 
     if (!/^#[0-9A-Fa-f]{6}$/.test(hex)) return;
 
+    hex = hex.toUpperCase();
+
     customColorInput.value = hex;
 
+    // 同步更新 HEX、RGB、HSV 欄位
     updateColorFields(hex);
+
+    // 即時更新目前選取的顏色
+    currentColor = hex;
+
+    // 同步更新色票外觀
+    customColorBtn.style.background = hex;
+
+    // 即時更新 3D 模型
+    updatePreview();
 
 }
 
@@ -3136,8 +3181,8 @@ const cameraUp = new THREE.Vector3(0, 1, 0)
     .applyQuaternion(camera.quaternion);
 
 const viewOffset = cameraRight.clone()
-    .multiplyScalar(-maxDimension * 0.10)
-    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.08));
+    .multiplyScalar(-maxDimension * 0.40)
+    .add(cameraUp.clone().multiplyScalar(maxDimension * 0.2));
 
 camera.position.add(viewOffset);
 controls.target.add(viewOffset);
