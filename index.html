@@ -1164,25 +1164,25 @@ img {
     flex-direction: column;
 }
 
-.stage-actions {
+.animation-steps {
     order: 1;
     position: relative;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 15px;
-    z-index: 2;
-}
-
-.animation-steps {
-    order: 2;
-    position: relative;
     width: min(90%, 520px);
-    margin: 15px auto 0;
+    margin: 15px auto;
     padding: 16px;
     background: white;
     border: 1px solid var(--line);
     border-radius: 8px;
+}
+
+.stage-actions {
+    order: 2;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    z-index: 2;
 }
 
 .animation-step-list {
@@ -1199,16 +1199,9 @@ img {
     line-height: 1.5;
 }
 
-.animation-step-list button.active {
-    background: var(--green);
-    color: white;
-    border-color: var(--green);
-}
-
 @media (max-width: 800px) {
     .animation-steps {
         width: 100%;
-        margin-top: 15px;
     }
 
     .animation-step-list {
