@@ -3013,53 +3013,94 @@ function updateBoxGeometry() {
 
 /* 3D 尺標投影計算 */
 
+
 function renderDimensionOverlay() {
-    // 尺規改由 Three.js 渲染迴圈更新
-}
+    if (!model || !camera) return;
 
     const overlay = document.getElementById('dimensionOverlay');
+    if (!overlay || overlay.style.display === 'none') return;
 
-    if (!overlay) return;
+    model.updateMatrixWorld(true);
 
-    const { w, d, h } = getBoxDimensions();
-    const halfW = w / 2;
-    const halfH = h / 2;
-    const halfD = d / 2;
+    // 取得模型目前的 3D 外框
+    const bounds = new THREE.Box3().setFromObject(model);
 
-    // 取得目前旋轉角度
-    const radX = rotateX * Math.PI / 180;
+    if (bounds.isEmpty()) return;
 
-    const radY =
-        (rotateY + (giftMode ? 180 : 0)) * Math.PI / 180;
+    const min = bounds.min;
+    const max = bounds.max;
 
-    const cosX = Math.cos(radX);
-    const sinX = Math.sin(radX);
+    const rect = overlay.getBoundingClientRect();
 
-    const cosY = Math.cos(radY);
-    const sinY = Math.sin(radY);
+    if (!rect.width || !rect.height) return;
 
-    const perspective = 900;
-
-    // 3D 座標轉換成畫面座標
-    function project(x, y, z) {
-
-
-        // Y 軸旋轉
-        const x1 = x * cosY + z * sinY;
-        const z1 = -x * sinY + z * cosY;
-
-        // X 軸旋轉
-        const y2 = y * cosX - z1 * sinX;
-        const z2 = y * sinX + z1 * cosX;
-
-        // 透視投影
-        const factor = perspective / (perspective - z2);
+    // 將 3D 座標轉換成 SVG 畫面座標
+    function projectPoint(x, y, z) {
+        const point = new THREE.Vector3(x, y, z);
+        point.project(camera);
 
         return {
-            x: 150 + x1 * factor,
-            y: 125 + y2 * factor
+            x: (point.x + 1) / 2 * 300,
+            y: (1 - point.y) / 2 * 250
         };
     }
+
+    // 設定尺標線與文字位置
+    function updateDimension(lineId, rectId, textId, start, end) {
+        const p1 = projectPoint(start.x, start.y, start.z);
+        const p2 = projectPoint(end.x, end.y, end.z);
+
+        const line = document.getElementById(lineId);
+        const bg = document.getElementById(rectId);
+        const text = document.getElementById(textId);
+
+        if (!line || !bg || !text) return;
+
+        line.setAttribute('x1', p1.x);
+        line.setAttribute('y1', p1.y);
+        line.setAttribute('x2', p2.x);
+        line.setAttribute('y2', p2.y);
+
+        const centerX = (p1.x + p2.x) / 2;
+        const centerY = (p1.y + p2.y) / 2;
+
+        const width = Number(bg.getAttribute('width'));
+
+        bg.setAttribute('x', centerX - width / 2);
+        bg.setAttribute('y', centerY - 12);
+
+        text.setAttribute('x', centerX);
+        text.setAttribute('y', centerY + 4);
+    }
+
+    // 長：X 軸
+    updateDimension(
+        'dimensionWidthLine',
+        'dimensionWidthBg',
+        'dimensionWidth',
+        { x: min.x, y: min.y, z: max.z },
+        { x: max.x, y: min.y, z: max.z }
+    );
+
+    // 寬：Z 軸
+    updateDimension(
+        'dimensionLengthLine',
+        'dimensionLengthBg',
+        'dimensionLength',
+        { x: max.x, y: min.y, z: min.z },
+        { x: max.x, y: min.y, z: max.z }
+    );
+
+    // 高：Y 軸
+    updateDimension(
+        'dimensionHeightLine',
+        'dimensionHeightBg',
+        'dimensionHeight',
+        { x: max.x, y: min.y, z: max.z },
+        { x: max.x, y: max.y, z: max.z }
+    );
+}
+
 
 
     // 更新每條尺標的位置
@@ -4294,6 +4335,7 @@ if (animationPlaying && animationAction && mixer) {
     controls.update();
 
     renderer.render(scene3D, camera);
+	renderDimensionOverlay();
 }
 
 animate();
