@@ -2952,17 +2952,7 @@ function updateSizeDetails() {
     });
 }
 
-/* 控制 3D 尺標顯示 */
 
-function setDimensionOverlayVisible(show) {
-
-    const overlay = document.getElementById('dimensionOverlay');
-
-    if (!overlay) return;
-
-    overlay.style.display = show ? 'block' : 'none';
-
-}
 /* 更新紙箱尺寸文字 */
 
 function updateDimensionLabels() {
@@ -3814,8 +3804,7 @@ document.getElementById('eyedropperBtn')
 
 size.addEventListener('change', () => {
     updateSizeDetails();
-updatePreview();
-setDimensionOverlayVisible(false);
+    updatePreview();
 });
 
 sizeDetail.addEventListener('change', updatePreview);
@@ -4159,8 +4148,6 @@ document.getElementById('resetViewBtn').addEventListener('click', () => {
 
 // 播放指定步驟
 function playAnimationStep(stepIndex) {
-	
-	setDimensionOverlayVisible(false);
 
     if (!animationAction || !mixer) {
         console.warn('動畫尚未載入');
@@ -4232,28 +4219,20 @@ function setAnimationFrame(frame) {
 }
 
 
-// 物流狀態：顯示尺標，直接跳到第 1 幀
+// 物流狀態：直接跳到第 1 幀
 document.getElementById('logisticsStateBtn')
     .addEventListener('click', () => {
 
         setAnimationFrame(1);
 
-        setDimensionOverlayVisible(true);
-
-        updateDimensionLabels();
-
     });
 
 
-// 禮盒狀態：顯示尺標，直接跳到第 340 幀
+// 禮盒狀態：直接跳到第 340 幀
 document.getElementById('giftStateBtn')
     .addEventListener('click', () => {
 
         setAnimationFrame(340);
-
-        setDimensionOverlayVisible(true);
-
-        updateDimensionLabels();
 
     });
 
@@ -4262,8 +4241,6 @@ document.getElementById('giftViewBtn').addEventListener('click', () => {
 
     document.getElementById('animationSteps')
         .classList.toggle('show');
-
-    setDimensionOverlayVisible(false);
 
 });
 
