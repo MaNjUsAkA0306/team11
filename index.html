@@ -2181,6 +2181,112 @@ img {
 #previewPage.open #openPreviewBtn {
     display: none;
 }
+
+/* ===== 左側 3D 預覽顏色選擇區 ===== */
+
+.preview-stage .preview-color {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 10px auto 0;
+    padding: 0;
+    text-align: center;
+    z-index: 5;
+}
+
+/* 包裝主色標題 */
+
+.preview-color > label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+}
+
+/* 色票排列 */
+
+.preview-color .swatches {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* 色票大小 */
+
+.preview-color .swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+/* 滑鼠移至色票時放大 */
+
+.preview-color .swatch:hover {
+    transform: scale(1.1);
+}
+
+/* 自訂顏色加號 */
+
+.preview-color .custom-swatch {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+/* 色票與旋轉提示文字的間距 */
+
+.preview-stage .preview-color + .drag-hint {
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+/* 自訂顏色面板位置 */
+
+.preview-color .color-picker-panel {
+    position: fixed;
+    top: 50%;
+    left: 24px;
+    right: auto;
+    transform: translateY(-50%);
+    z-index: 9999;
+}
+
+/* ===== 手機版排版 ===== */
+
+@media (max-width: 800px) {
+
+    .preview-stage .preview-color {
+        margin-top: 16px;
+    }
+
+    .preview-color .swatches {
+        gap: 10px;
+    }
+
+    .preview-color .swatch {
+        width: 32px;
+        height: 32px;
+    }
+
+    .preview-stage .preview-color + .drag-hint {
+        margin-top: 20px;
+    }
+
+    .preview-color .color-picker-panel {
+        left: 50%;
+        right: auto;
+        transform: translate(-50%, -50%);
+    }
+
+}
+
   </style>
  </head>
  <body>
@@ -2329,8 +2435,8 @@ img {
       <p>
       小
       </p>
-      <a href="#custom">
-       選擇此風格　&rarr;
+      <a href="#custom" data-style="style1">
+    選擇此風格　&rarr;
       </a>
      </article>
      <article class="product">
@@ -2344,8 +2450,8 @@ img {
       <p>
 	   中
       </p>
-      <a href="#custom">
-       選擇此風格　&rarr;
+      <a href="#custom" data-style="style2">
+    選擇此風格　&rarr;
       </a>
      </article>
      <article class="product">
@@ -2359,8 +2465,8 @@ img {
       <p>
        大
       </p>
-      <a href="#custom">
-       選擇此風格　&rarr;
+      <a href="#custom" data-style="style3">
+    選擇此風格　&rarr;
       </a>
      </article>
     </div>
@@ -2418,6 +2524,16 @@ img {
       <h3>
        包裝客製小工具
       </h3>
+      <!-- 包裝款式選擇 -->
+<div class="field">
+    <label for="boxStyle">包裝款式</label>
+
+    <select id="boxStyle">
+        <option value="style1">款式一</option>
+        <option value="style2">款式二</option>
+        <option value="style3">款式三</option>
+    </select>
+</div>
       <div class="field">
        <label for="size">
         包裝尺寸
@@ -3014,150 +3130,9 @@ function updateBoxGeometry() {
 /* 3D 尺標投影計算 */
 
 function renderDimensionOverlay() {
-
-    const overlay = document.getElementById('dimensionOverlay');
-
-    if (!overlay) return;
-
-    const { w, d, h } = getBoxDimensions();
-    const halfW = w / 2;
-    const halfH = h / 2;
-    const halfD = d / 2;
-
-    // 取得目前旋轉角度
-    const radX = rotateX * Math.PI / 180;
-
-    const radY =
-        (rotateY + (giftMode ? 180 : 0)) * Math.PI / 180;
-
-    const cosX = Math.cos(radX);
-    const sinX = Math.sin(radX);
-
-    const cosY = Math.cos(radY);
-    const sinY = Math.sin(radY);
-
-    const perspective = 900;
-
-    // 3D 座標轉換成畫面座標
-    function project(x, y, z) {
-
-
-        // Y 軸旋轉
-        const x1 = x * cosY + z * sinY;
-        const z1 = -x * sinY + z * cosY;
-
-        // X 軸旋轉
-        const y2 = y * cosX - z1 * sinX;
-        const z2 = y * sinX + z1 * cosX;
-
-        // 透視投影
-        const factor = perspective / (perspective - z2);
-
-        return {
-            x: 150 + x1 * factor,
-            y: 125 + y2 * factor
-        };
-    }
-
-
-    // 更新每條尺標的位置
-    function setDimension(id, a, b, labelOffsetX, labelOffsetY) {
-
-        const line = document.getElementById(id + 'Line');
-        const bg = document.getElementById(id + 'Bg');
-        const text = document.getElementById(id);
-
-        line.setAttribute('x1', a.x);
-        line.setAttribute('y1', a.y);
-
-        line.setAttribute('x2', b.x);
-        line.setAttribute('y2', b.y);
-
-        const cx = (a.x + b.x) / 2 + labelOffsetX;
-        const cy = (a.y + b.y) / 2 + labelOffsetY;
-
-        const boxWidth = id === 'dimensionLength' ? 90 : 86;
-
-        bg.setAttribute('x', cx - boxWidth / 2);
-        bg.setAttribute('y', cy - 12);
-
-        text.setAttribute('x', cx);
-        text.setAttribute('y', cy + 0.5);
-    }
-
-
-    const side = sinY < 0 ? 1 : -1;
-    const front = cosY >= 0 ? 1 : -1;
-
-    // 寬度：沿著 X 軸
-    const widthA = project(
-        -halfW,
-        halfH + 10,
-        front * (halfD + 9)
-    );
-
-    const widthB = project(
-        halfW,
-        halfH + 10,
-        front * (halfD + 9)
-    );
-
-
-    // 長度：沿著 Z 軸
-    const lengthA = project(
-        side * (halfW + 10),
-        halfH + 10,
-        halfD
-    );
-
-    const lengthB = project(
-        side * (halfW + 10),
-        halfH + 10,
-        -halfD
-    );
-
-
-    // 高度：沿著 Y 軸
-    const heightA = project(
-        side * (halfW + 10),
-        halfH,
-        front * (halfD + 9)
-    );
-
-    const heightB = project(
-        side * (halfW + 10),
-        -halfH,
-        front * (halfD + 9)
-    );
-
-
-    // 更新三條尺標
-    setDimension(
-        'dimensionWidth',
-        widthA,
-        widthB,
-        0,
-        17
-    );
-
-    setDimension(
-        'dimensionLength',
-        lengthA,
-        lengthB,
-        0,
-        17
-    );
-
-    setDimension(
-        'dimensionHeight',
-        heightA,
-        heightB,
-        side * 34,
-        0
-    );
+    // 尺規改由 Three.js 渲染迴圈更新
 }
 
-	  
 	  
 function updatePreview() {
 
@@ -4002,6 +3977,160 @@ window.updateGLBColor = (color) => {
  });
 };
 
+// ===== 真實 3D 模型尺規 =====
+
+const dimensionOverlay =
+    document.getElementById('dimensionOverlay');
+
+let dimensionMode = 'logistics';
+let dimensionBounds = null;
+let dimensionBoundsFrame = null;
+
+function updateThreeDimensions() {
+
+    // 判斷目前是否需要顯示尺規
+    const visible =
+        modelReference &&
+        !animationPlaying &&
+        (
+            (dimensionMode === 'logistics' && currentFrame === 1) ||
+            (dimensionMode === 'gift' && currentFrame === 340)
+        );
+
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+
+    dimensionOverlay.style.display =
+        visible && w && h ? 'block' : 'none';
+
+    if (!visible || !w || !h) return;
+
+    dimensionOverlay.setAttribute(
+        'viewBox', `0 0 ${w} ${h}`
+    );
+
+    // 取得目前模型的邊界
+    if (
+        dimensionBoundsFrame !== currentFrame ||
+        !dimensionBounds
+    ) {
+        modelReference.updateMatrixWorld(true);
+
+        dimensionBounds = new THREE.Box3()
+            .setFromObject(modelReference, true);
+
+        dimensionBoundsFrame = currentFrame;
+    }
+
+    const { min, max } = dimensionBounds;
+
+    const center = dimensionBounds.getCenter(
+        new THREE.Vector3()
+    );
+
+    const extent = dimensionBounds.getSize(
+        new THREE.Vector3()
+    );
+
+    // 尺規與模型之間的距離
+    const gap = Math.max(
+        extent.x,
+        extent.y,
+        extent.z
+    ) * 0.08;
+
+    const sx = camera.position.x >= center.x ? 1 : -1;
+    const sz = camera.position.z >= center.z ? 1 : -1;
+
+    const x = sx > 0 ? max.x : min.x;
+    const z = sz > 0 ? max.z : min.z;
+    const y = min.y - gap;
+
+    camera.updateMatrixWorld();
+
+    // 將 3D 座標轉換成畫面座標
+    function project(x, y, z) {
+
+        const p = new THREE.Vector3(x, y, z)
+            .project(camera);
+
+        return {
+            x: (p.x + 1) * w / 2,
+            y: (1 - p.y) * h / 2
+        };
+    }
+
+    // 更新尺規線條與文字
+    function draw(id, a, b, ox, oy) {
+
+        const line = document.getElementById(id + 'Line');
+        const bg = document.getElementById(id + 'Bg');
+        const label = document.getElementById(id);
+
+        line.setAttribute('x1', a.x);
+        line.setAttribute('y1', a.y);
+        line.setAttribute('x2', b.x);
+        line.setAttribute('y2', b.y);
+
+        const bw = Math.max(
+            86,
+            label.getComputedTextLength() + 16
+        );
+
+        const cx = (a.x + b.x) / 2 + ox;
+        const cy = (a.y + b.y) / 2 + oy;
+
+        bg.setAttribute('width', bw);
+        bg.setAttribute('x', cx - bw / 2);
+        bg.setAttribute('y', cy - 12);
+
+        label.setAttribute('x', cx);
+        label.setAttribute('y', cy);
+    }
+
+    const p = project;
+
+    // 寬度 Width
+    draw(
+        'dimensionWidth',
+        p(min.x, y, z + sz * gap),
+        p(max.x, y, z + sz * gap),
+        0, 15
+    );
+
+    // 長度 Length
+    draw(
+        'dimensionLength',
+        p(x + sx * gap, y, min.z),
+        p(x + sx * gap, y, max.z),
+        0, 15
+    );
+
+    // 高度 Height
+    const a = p(
+        x + sx * gap,
+        min.y,
+        z + sz * gap
+    );
+
+    const b = p(
+        x + sx * gap,
+        max.y,
+        z + sz * gap
+    );
+
+    const side =
+        (a.x + b.x) / 2 >=
+        p(center.x, center.y, center.z).x
+        ? 1 : -1;
+
+    draw(
+        'dimensionHeight',
+        a, b,
+        side * 52, 0
+    );
+}
+
 const FPS = 24;
 
 // 每個步驟的播放幀數範圍
@@ -4162,6 +4291,8 @@ function playAnimationStep(stepIndex) {
     }
 
     // 從目前幀數播放到指定幀數
+    // 從目前幀數播放到指定幀數
+    dimensionMode = 'transition';
     targetFrame = target;
 
     if (targetFrame > currentFrame) {
@@ -4224,6 +4355,7 @@ document.getElementById('logisticsStateBtn')
     .addEventListener('click', () => {
 
         setAnimationFrame(1);
+        dimensionMode = 'logistics';
 
     });
 
@@ -4233,16 +4365,31 @@ document.getElementById('giftStateBtn')
     .addEventListener('click', () => {
 
         setAnimationFrame(340);
+        dimensionMode = 'gift';
 
     });
 
 // 型態轉換按鈕：展開或收起步驟選單
-document.getElementById('giftViewBtn').addEventListener('click', () => {
+document.getElementById('giftViewBtn')
+    .addEventListener('click', () => {
 
-    document.getElementById('animationSteps')
-        .classList.toggle('show');
+        const steps =
+            document.getElementById('animationSteps');
 
-});
+        steps.classList.toggle('show');
+
+        dimensionMode =
+            steps.classList.contains('show')
+            ? 'transition'
+            : (
+                !animationPlaying && currentFrame === 1
+                ? 'logistics'
+                : !animationPlaying && currentFrame === 340
+                ? 'gift'
+                : 'transition'
+            );
+
+    });
 
 
 // 點擊七個步驟
@@ -4291,11 +4438,65 @@ if (animationPlaying && animationAction && mixer) {
 
     controls.update();
 
+        controls.update();
+
     renderer.render(scene3D, camera);
+
+    updateThreeDimensions();
 }
 
 animate();
 
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const swatches = document.querySelector('.swatches');
+    const dragHint = document.querySelector('.preview-stage .drag-hint');
+
+    if (!swatches || !dragHint) return;
+
+    const colorField = swatches.closest('.field');
+
+    if (!colorField) return;
+
+    // 新增左側顏色選擇區塊的樣式
+    colorField.classList.add('preview-color');
+
+    // 將原本的顏色選擇區塊移至左側
+    dragHint.parentNode.insertBefore(colorField, dragHint);
+
+});
+</script>
+
+<script>
+// ===== 首頁包裝款式與客製化選單連動 =====
+
+document.querySelectorAll('a[data-style]').forEach(button => {
+
+    button.addEventListener('click', function () {
+
+        // 取得使用者選擇的款式
+        const selectedStyle = this.dataset.style;
+
+        // 取得包裝款式下拉式選單
+        const boxStyle = document.getElementById('boxStyle');
+
+        if (!boxStyle) return;
+
+        // 自動切換至對應款式
+        boxStyle.value = selectedStyle;
+
+        // 觸發選單更新事件
+        boxStyle.dispatchEvent(
+            new Event('change', { bubbles: true })
+        );
+
+    });
+
+});
+</script>
+
  </body>
 </html>
