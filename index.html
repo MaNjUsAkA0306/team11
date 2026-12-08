@@ -2287,6 +2287,19 @@ img {
 
 }
 
+.hero-art {
+    background: transparent;
+    padding: 0;
+    overflow: hidden;
+}
+
+.hero-main-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
   </style>
  </head>
  <body>
@@ -2354,7 +2367,9 @@ img {
     </div>
     <!--底下是主視覺--><!--底下是主視覺--><!--底下是主視覺--><!--底下是主視覺--><!--底下是主視覺--><!--底下是主視覺-->
     <div class="hero-art">
-    	<h1>啊我就還沒<br>畫主視覺咩</h1>
+    <img src="Mateirals/123.jpg"
+         class="hero-main-image"
+         alt="盒而為一品牌主視覺">
     </div>
     <!--上方是主視覺--><!--上方是主視覺--><!--上方是主視覺--><!--上方是主視覺--><!--上方是主視覺--><!--上方是主視覺-->
    </section>
@@ -2427,10 +2442,10 @@ img {
      <article class="product">
       <div class="product-visual">
       <!--圖一--><!--圖一--><!--圖一--><!--圖一--><!--圖一-->
-       <img src="Mateirals/wow.jpg">
+       <img src="Mateirals/box1.png">
       </div>
       <h3>
-       第一款
+       款式一 飛機盒
       </h3>
       <p>
       小
@@ -2442,10 +2457,10 @@ img {
      <article class="product">
       <div class="product-visual">
       <!--圖二--><!--圖二--><!--圖二--><!--圖二--><!--圖二-->
-       <img src="Mateirals/mom.jpg">
+       <img src="Mateirals/box1.png">
       </div>
       <h3>
-       第二款
+       款式二 手提式禮盒
       </h3>
       <p>
 	   中
@@ -2457,10 +2472,10 @@ img {
      <article class="product">
       <div class="product-visual">
       <!--圖三--><!--圖三--><!--圖三--><!--圖三--><!--圖三-->
-       <img src="Mateirals/wow.jpg">
+       <img src="Mateirals/box1.png">
       </div>
       <h3>
-       第三款
+       款式三 雙開門式禮盒
       </h3>
       <p>
        大
@@ -2529,9 +2544,9 @@ img {
     <label for="boxStyle">包裝款式</label>
 
     <select id="boxStyle">
-        <option value="style1">款式一</option>
-        <option value="style2">款式二</option>
-        <option value="style3">款式三</option>
+        <option value="style1">款式一 飛機盒</option>
+        <option value="style2">款式二 手提式禮盒</option>
+        <option value="style3">款式三 雙開門式禮盒</option>
     </select>
 </div>
       <div class="field">
