@@ -2300,6 +2300,64 @@ img {
     object-fit: cover;
 }
 
+/* 模型轉換方式選擇 */
+
+.model-switch {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.model-switch button {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--green);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.model-switch button.active {
+    background: var(--green);
+    color: white;
+}
+
+/* 十個動畫步驟 */
+
+.animation-steps {
+    width: min(95%, 750px);
+}
+
+.animation-step-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.animation-step-list button {
+    padding: 10px 5px;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* 手機版 */
+
+@media (max-width: 800px) {
+
+    .animation-step-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .preview-stage:has(.animation-steps.show) {
+        position: relative;
+        top: auto;
+        height: auto;
+        max-height: none;
+    }
+
+}
+
   </style>
  </head>
  <body>
@@ -2445,7 +2503,7 @@ img {
        <img src="Mateirals/box1.png">
       </div>
       <h3>
-       款式一 飛機盒
+       款式一 插底盒
       </h3>
       <p>
       小
@@ -2544,7 +2602,7 @@ img {
     <label for="boxStyle">包裝款式</label>
 
     <select id="boxStyle">
-        <option value="style1">款式一 飛機盒</option>
+        <option value="style1">款式一 插底盒</option>
         <option value="style2">款式二 手提式禮盒</option>
         <option value="style3">款式三 雙開門式禮盒</option>
     </select>
@@ -2840,20 +2898,25 @@ img {
 </div>
 
 <div class="animation-steps" id="animationSteps">
+
+    <p>選擇包裝轉換方式</p>
+
+    <div class="model-switch">
+        <button type="button" data-model="box" class="active">
+            原比例轉換
+        </button>
+
+        <button type="button" data-model="longToSquare">
+            長變方轉換
+        </button>
+    </div>
+
     <p>包裝轉換步驟</p>
 
-    <div class="animation-step-list">
-    <button data-step="0" class="active">步驟 0｜初始物流箱</button>
-    <button data-step="1">步驟 1｜開始展開</button>
-    <button data-step="2">步驟 2｜側邊結構展開</button>
-    <button data-step="3">步驟 3｜包裝完全攤平</button>
-    <button data-step="4">步驟 4｜開始重新摺合</button>
-    <button data-step="5">步驟 5｜禮盒結構成形</button>
-    <button data-step="6">步驟 6｜禮盒外型完成</button>
-    <button data-step="7">步驟 7｜完成禮盒</button>
+    <div class="animation-step-list" id="animationStepList">
+    </div>
 </div>
 </div>
-</div> <!-- 結束左側 preview-stage -->
         <!-- 右側設定 -->
         	<div class="preview-settings" id="previewSettings">
             	<div id="settingsPlaceholder"></div>
@@ -4009,7 +4072,7 @@ function updateThreeDimensions() {
         !animationPlaying &&
         (
             (dimensionMode === 'logistics' && currentFrame === 1) ||
-            (dimensionMode === 'gift' && currentFrame === 340)
+            (dimensionMode === 'gift' && currentFrame === endFrame)
         );
 
     const w = container.clientWidth;
@@ -4148,21 +4211,150 @@ function updateThreeDimensions() {
 
 const FPS = 24;
 
-// 每個步驟的播放幀數範圍
-const stepTargets = [
-    1,    // 步驟 0：初始物流箱
-    60,   // 步驟 1
-    120,  // 步驟 2
-    160,  // 步驟 3
-    180,  // 步驟 4
-    220,  // 步驟 5
-    280,  // 步驟 6
-    340   // 步驟 7
-];
+// 各模型的動畫設定
+const modelConfigs = {
+
+    box: {
+        url: './Models/box.glb',
+
+        steps: [
+            1, 40, 80, 120, 140,
+            180, 220, 260, 290, 310
+        ],
+
+        labels: [
+            '初始',
+            '開始展開',
+            '側邊展開',
+            '完全攤平',
+            '翻轉',
+            '摺盒準備',
+            '初步結構',
+            '底部完成',
+            '結構成型',
+            '禮盒完成'
+        ],
+
+        endFrame: 310
+    },
+
+    longToSquare: {
+        url: './Models/longToSquare.glb',
+
+        steps: [
+            1, 50, 90, 130, 170,
+            190, 230, 270, 310, 330
+        ],
+
+        labels: [
+            '初始',
+            '頂部展開',
+            '底部展開',
+            '結構展開',
+            '完全攤平',
+            '翻轉',
+            '初步結構',
+            '結構成型',
+            '頂部成型',
+            '禮盒完成'
+        ],
+
+        endFrame: 330
+    }
+
+};
+
+// 預設使用插底盒
+let currentModel = 'box';
+
+let stepTargets = modelConfigs[currentModel].steps;
+
+let endFrame = modelConfigs[currentModel].endFrame;
+
+function generateStepButtons() {
+
+    const list = document.getElementById(
+        'animationStepList'
+    );
+
+    const config = modelConfigs[currentModel];
+
+    // 清除原本的按鈕
+    list.innerHTML = '';
+
+    config.labels.forEach((label, index) => {
+
+        const button = document.createElement('button');
+
+        button.type = 'button';
+
+        button.dataset.step = index;
+
+        button.textContent =
+            `步驟 ${index}｜${label}`;
+
+        if (index === 0) {
+            button.classList.add('active');
+        }
+
+        button.addEventListener('click', () => {
+            playAnimationStep(index);
+        });
+
+        list.appendChild(button);
+
+    });
+
+}
+
 const loader = new GLTFLoader();
 
-loader.load(
-    './Models/Small.glb',
+let modelLoadID = 0;
+
+function loadPackagingModel(modelKey) {
+
+    const loadID = ++modelLoadID;
+
+    // 停止目前動畫
+    animationPlaying = false;
+
+    // 移除原本模型
+    if (mixer) {
+        mixer.stopAllAction();
+
+        if (modelReference) {
+            mixer.uncacheRoot(modelReference);
+        }
+    }
+
+    if (modelReference) {
+        scene3D.remove(modelReference);
+    }
+
+    modelReference = null;
+    animationAction = null;
+    mixer = null;
+
+    // 更新模型設定
+    currentModel = modelKey;
+
+    stepTargets = modelConfigs[modelKey].steps;
+
+    endFrame = modelConfigs[modelKey].endFrame;
+
+    // 重設動畫與尺規
+    currentFrame = 1;
+    targetFrame = 1;
+
+    dimensionMode = 'logistics';
+    dimensionBounds = null;
+    dimensionBoundsFrame = null;
+
+    // 重新生成按鈕
+    generateStepButtons();
+
+    loader.load(
+        modelConfigs[modelKey].url,
 
     function (gltf) {
 
@@ -4283,12 +4475,44 @@ document.getElementById('resetViewBtn').addEventListener('click', () => {
         }
     },
 
-    function (error) {
-        console.error('模型載入失敗：', error);
-    }
-);
+        function (error) {
+            console.error('模型載入失敗：', error);
+        }
+    );
 
+}
 
+// 預設載入插底盒
+loadPackagingModel('box');
+
+// 重設角度
+document.getElementById('resetViewBtn')
+    .addEventListener('click', () => {
+        controls.reset();
+    });
+
+// 模型切換按鈕
+document.querySelectorAll('.model-switch button')
+    .forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            const modelKey = button.dataset.model;
+
+            if (modelKey === currentModel) return;
+
+            document.querySelectorAll('.model-switch button')
+                .forEach(btn => {
+                    btn.classList.remove('active');
+                });
+
+            button.classList.add('active');
+
+            loadPackagingModel(modelKey);
+
+        });
+
+    });
 
 // 播放指定步驟
 function playAnimationStep(stepIndex) {
@@ -4379,7 +4603,7 @@ document.getElementById('logisticsStateBtn')
 document.getElementById('giftStateBtn')
     .addEventListener('click', () => {
 
-        setAnimationFrame(340);
+        setAnimationFrame(endFrame);
         dimensionMode = 'gift';
 
     });
@@ -4399,25 +4623,10 @@ document.getElementById('giftViewBtn')
             : (
                 !animationPlaying && currentFrame === 1
                 ? 'logistics'
-                : !animationPlaying && currentFrame === 340
+                : !animationPlaying && currentFrame === endFrame
                 ? 'gift'
                 : 'transition'
             );
-
-    });
-
-
-// 點擊七個步驟
-document.querySelectorAll('.animation-step-list button')
-    .forEach(button => {
-
-        button.addEventListener('click', () => {
-
-            const stepIndex = Number(button.dataset.step);
-
-            playAnimationStep(stepIndex);
-
-        });
 
     });
 
