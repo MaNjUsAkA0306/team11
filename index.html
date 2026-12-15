@@ -225,7 +225,7 @@ button,input,select {
 }
 .product-grid {
     display:grid;
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(2,1fr);
     gap:20px
 }
 .product {
@@ -2361,6 +2361,7 @@ img {
 /* 禮盒轉換尺寸資訊 */
 
 .conversion-sizes {
+    display: none !important;
     margin-top: 12px;
     padding: 14px;
     background: #f4f5f0;
@@ -2407,6 +2408,140 @@ img {
     cursor: default;
     color: inherit;
     background-image: none;
+}
+
+/* 調色盤開啟時，暫時隱藏 3D 尺標 */
+.preview-page:has(#colorPickerPanel:not([hidden])) #dimensionOverlay {
+    visibility: hidden !important;
+}
+
+/* 手機版預覽背景向下延伸 */
+@media (max-width: 800px) {
+
+    .preview-stage {
+        height: auto !important;
+        min-height: 0;
+        max-height: none;
+        padding-bottom: 20px;
+    }
+
+    .stage-actions {
+        flex-shrink: 0;
+        margin-bottom: 10px;
+    }
+
+}
+
+/* 修正物流箱規格下方間距 */
+#sizeDetail {
+    margin-bottom: 19px;
+}
+
+/* 隱藏原本的物流箱規格選單 */
+#sizeDetail {
+    display: none !important;
+}
+
+/* 物流箱規格資訊卡 */
+.logistics-spec {
+    background: #f8f7f2;
+    border: 1px solid #deded5;
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-bottom: 19px;
+}
+
+/* 尺寸排列 */
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+/* 中間分隔線 */
+.spec-row + .spec-row {
+    border-top: 1px solid #deded5;
+    margin-top: 12px;
+    padding-top: 12px;
+}
+
+.spec-row span {
+    color: #777e73;
+}
+
+.spec-row strong {
+    color: #26352d;
+    font-weight: 500;
+}
+
+/* 包裝款式適用產品說明 */
+.box-style-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #777e73;
+}
+
+/* 款式一：雙型態圖片並排 */
+
+.product-visual.dual-visual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px;
+    height: 220px;
+}
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+}
+
+.product-form img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+}
+
+.form-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 6px;
+}
+
+.form-size {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* 手機版雙型態圖片 */
+@media (max-width: 800px) {
+    .product-visual.dual-visual {
+        height: 190px;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .product-form img {
+        height: 120px;
+    }
+
+    .form-name {
+        font-size: 12px;
+    }
+
+    .form-size {
+        font-size: 10px;
+    }
 }
 
   </style>
@@ -2549,15 +2684,24 @@ img {
     </div>
     <div class="product-grid">
      <article class="product">
-      <div class="product-visual">
-      <!--圖一--><!--圖一--><!--圖一--><!--圖一--><!--圖一-->
-       <img src="Mateirals/box1.png">
-      </div>
+      <div class="product-visual dual-visual">
+
+    <div class="product-form">
+        <img src="Mateirals/款式一 方.png" alt="原比例禮盒">
+        <div class="form-name">原比例型態</div>
+    </div>
+
+    <div class="product-form">
+        <img src="Mateirals/款式一 長.png" alt="長條禮盒">
+        <div class="form-name">長條型態</div>
+    </div>
+
+</div>
       <h3>
        款式一 插底盒
       </h3>
       <p>
-      小
+      適合餅乾、鳳梨酥、蛋捲等單品或長條型糕點
       </p>
       <a href="#custom" data-style="style1">
     選擇此風格　&rarr;
@@ -2566,33 +2710,18 @@ img {
      <article class="product">
       <div class="product-visual">
       <!--圖二--><!--圖二--><!--圖二--><!--圖二--><!--圖二-->
-       <img src="Mateirals/box1.png">
+       <img src="Mateirals/款式二.png">
       </div>
       <h3>
-       款式二 手提式禮盒
+       款式二 雙開門式禮盒
       </h3>
       <p>
-	   中
+	   適合綜合糕點、手工甜點及多品項組合禮盒
       </p>
       <a href="#custom" data-style="style2">
     選擇此風格　&rarr;
       </a>
-     </article>
-     <article class="product">
-      <div class="product-visual">
-      <!--圖三--><!--圖三--><!--圖三--><!--圖三--><!--圖三-->
-       <img src="Mateirals/box1.png">
-      </div>
-      <h3>
-       款式三 雙開門式禮盒
-      </h3>
-      <p>
-       大
-      </p>
-      <a href="#custom" data-style="style3">
-    選擇此風格　&rarr;
-      </a>
-     </article>
+     </article> 
     </div>
    </section>
    <section class="section" id="custom">
@@ -2652,49 +2781,63 @@ img {
 <div class="field">
     <label for="boxStyle">包裝款式</label>
 
-    <select id="boxStyle">
-        <option value="style1">款式一 插底盒</option>
-        <option value="style2">款式二 手提式禮盒</option>
-        <option value="style3">款式三 雙開門式禮盒</option>
+<select id="boxStyle">
+    <option value="style1">款式一 插底盒</option>
+    <option value="style2">款式二 雙開門式禮盒</option>
+</select>
+
+<small id="boxStyleHint" class="box-style-hint">
+    適合餅乾、鳳梨酥、蛋捲等單品或長條型糕點。
+</small>
+</div>
+      <div class="field" style="display: none !important;">
+    <label for="size">包裝尺寸</label>
+
+    <select id="size">
+        <option value="小型｜適合餅乾、鳳梨酥" selected>
+            小型｜適合餅乾、鳳梨酥
+        </option>
     </select>
 </div>
-      <div class="field">
-       <label for="size">
-        包裝尺寸
-       </label>
-       <select id="size">
-        <option value="小型｜適合餅乾、鳳梨酥">
-         小型｜適合餅乾、鳳梨酥
-        </option>
-        <option value="中型｜適合綜合點心盒">
-         中型｜適合綜合點心盒
-        </option>
-        <option value="大型｜適合多入禮盒">
-         大型｜適合多入禮盒
-        </option>
-       </select>
-      </div>
 <div class="field">
-    <label for="sizeDetail">物流箱規格</label>
+<label>物流箱規格</label>
 
-    <select id="sizeDetail" disabled>
-    </select>
+<select id="sizeDetail" disabled hidden>
+</select>
 
-    <div class="conversion-sizes">
-        <strong>禮盒轉換尺寸（外徑）</strong>
-
-        <div>
-            <span>原比例轉換</span>
-            <span id="originalGiftSize"></span>
-        </div>
-
-        <div>
-            <span>方變長轉換</span>
-            <span id="longGiftSize"></span>
-        </div>
-
-        <small id="conversionHint"></small>
+<div class="logistics-spec">
+    <div class="spec-row">
+        <span>外徑尺寸</span>
+        <strong>19 × 16 × 6 cm</strong>
     </div>
+
+    <div class="spec-row">
+        <span>內徑尺寸</span>
+        <strong>18 × 15 × 5.2 cm</strong>
+    </div>
+</div>
+
+<div class="conversion-sizes">
+
+    <strong>禮盒轉換尺寸（外徑）</strong>
+
+    <div id="originalSizeRow">
+        <span>原比例轉換</span>
+        <span id="originalGiftSize"></span>
+    </div>
+
+    <div id="longSizeRow">
+        <span>方變長轉換</span>
+        <span id="longGiftSize"></span>
+    </div>
+
+    <div id="doubleDoorSizeRow" style="display:none;">
+        <span>雙開門式禮盒</span>
+        <span id="doubleDoorGiftSize">待確認</span>
+    </div>
+
+    <small id="conversionHint"></small>
+
 </div>
       <div class="field">
        <label for="quantity">
@@ -3245,16 +3388,41 @@ function updateConversionSizes() {
 
     const dims = getConversionSizes();
 
+    const selectedStyle =
+        document.getElementById('boxStyle').value;
+
+    const isStyle1 = selectedStyle === 'style1';
+    const isStyle2 = selectedStyle === 'style2';
+
+    document.getElementById('originalSizeRow')
+        .style.display = isStyle1 ? 'flex' : 'none';
+
+    document.getElementById('longSizeRow')
+        .style.display = isStyle1 ? 'flex' : 'none';
+
+    document.getElementById('doubleDoorSizeRow')
+        .style.display = isStyle2 ? 'flex' : 'none';
+
     document.getElementById('originalGiftSize')
         .textContent = formatSize(dims.original);
 
     document.getElementById('longGiftSize')
         .textContent = formatSize(dims.long);
 
+    document.getElementById('doubleDoorGiftSize')
+        .textContent = '19 × 16 × 6 cm';
+
     document.getElementById('conversionHint')
-        .textContent = dims.long
-        ? '同一物流箱可自由選擇兩種摺法。'
-        : '此規格的禮盒轉換尺寸尚待確認。';
+        .textContent = isStyle1
+        ? (
+            dims.long
+            ? '同一物流箱可自由選擇兩種摺法。'
+            : '此規格的禮盒轉換尺寸尚待確認。'
+        )
+        : isStyle2
+        ? '物流箱可轉換為雙開門式禮盒。'
+        : '此款式尚未完成設定。';
+
 }
 
 /* 更新紙箱尺寸文字 */
@@ -3344,17 +3512,26 @@ function updatePreview() {
     updateBoxGeometry();
     updateConversionSizes();
 
-// 更新選擇摘要
-
 const dims = getConversionSizes();
+
+const selectedStyle =
+    document.getElementById('boxStyle').value;
+
+const giftSizeText = selectedStyle === 'style1'
+    ? '原比例：' + formatSize(dims.original) + '\n' +
+      '方變長：' + formatSize(dims.long)
+    : selectedStyle === 'style2'
+    ? '雙開門式禮盒：19 × 16 × 6 cm'
+    : '禮盒尺寸：待確認';
 
 selection.textContent =
     '物流箱：' + sizeDetail.value + '\n' +
-    '原比例：' + formatSize(dims.original) + '\n' +
-    '方變長：' + formatSize(dims.long) + '\n' +
-    '數量：' + (qty.value
+    giftSizeText + '\n' +
+    '數量：' + (
+        qty.value
         ? qty.value + ' 個'
-        : '尚未輸入');
+        : '尚未輸入'
+    );
 
 // 更新旋轉
 updateRotation();
@@ -4003,11 +4180,23 @@ document.getElementById('quoteBtn').addEventListener('click', () => {
         return;
     }
 
+const selectedStyle =
+    document.getElementById('boxStyle');
+
+const dims = getConversionSizes();
+
+const giftInfo = selectedStyle.value === 'style1'
+    ? `原比例禮盒：${formatSize(dims.original)}；` +
+      `方變長禮盒：${formatSize(dims.long)}；`
+    : selectedStyle.value === 'style2'
+    ? '雙開門式禮盒：19 × 16 × 6 cm；'
+    : '禮盒尺寸：待確認；';
+
 const message =
+    `包裝款式：${selectedStyle.options[selectedStyle.selectedIndex].text}；` +
     `包裝類型：${size.value}；` +
     `物流箱規格：${sizeDetail.value}；` +
-    `原比例禮盒：${formatSize(getConversionSizes().original)}；` +
-    `方變長禮盒：${formatSize(getConversionSizes().long)}；` +
+    giftInfo +
     `數量：${quantity} 個；` +
     `顏色：${currentColor}；` +
     `外觀：${finish.value}。`;
@@ -4165,6 +4354,16 @@ window.updateGLBColor = (color) => {
                 material.needsUpdate = true;
             }
 
+            // 款式二：雙開門式禮盒
+// 款式二：雙開門式禮盒
+if (
+    currentModel === 'doubleDoor' &&
+    material.name === 'Exterior'
+) {
+    material.color.set(color);
+    material.needsUpdate = true;
+}
+
         });
 
     });
@@ -4180,37 +4379,44 @@ let dimensionMode = 'logistics';
 let dimensionBounds = null;
 let dimensionBoundsFrame = null;
 
+
 function updateThreeDimensions() {
 
     const dims = getConversionSizes();
 
-    const isLogistics =
-        currentFrame === 1;
-
-    const isGift =
-        currentFrame === endFrame;
+    const isLogistics = currentFrame === 1;
+    const isGift = currentFrame === endFrame;
 
     let activeDimensions = null;
 
     // 初始物流箱
     if (isLogistics) {
-        activeDimensions = dims.logistics;
+
+        if (currentModel === 'doubleDoor') {
+            activeDimensions = [19, 16, 6];
+        } else {
+            activeDimensions = dims.logistics;
+        }
+
     }
 
     // 禮盒完成
     else if (isGift) {
 
-        // 方變長轉換
         if (currentModel === 'box') {
             activeDimensions = dims.long;
         }
 
-        // 原比例轉換
         else if (currentModel === 'reverse') {
             activeDimensions = dims.original;
         }
 
+        else if (currentModel === 'doubleDoor') {
+            activeDimensions = [19, 16, 6];
+        }
+
     }
+
 
     // 更新尺標文字
     if (activeDimensions) {
@@ -4422,6 +4628,33 @@ const modelConfigs = {
         ],
 
         endFrame: 370
+    },
+
+    doubleDoor: {
+        url: './Models/ObsoulutelyFk.glb',
+
+        animationName: 'ArmatureAction',
+
+        steps: [
+            1, 40, 100, 130, 170,
+            180, 190, 210, 230, 240, 260
+        ],
+
+        labels: [
+            '初始',
+            '開始展開',
+            '頂部展開',
+            '側面展開',
+            '完全展開',
+            '翻轉分開',
+            '盒子結構',
+            '完成盒子',
+            '底座完成',
+            '結合兩者',
+            '禮盒完成'
+        ],
+
+        endFrame: 260
     }
 
 };
@@ -4518,7 +4751,9 @@ function loadPackagingModel(modelKey) {
     loader.load(
         modelConfigs[modelKey].url,
 
-    function (gltf) {
+function (gltf) {
+
+    if (loadID !== modelLoadID) return;
 
     const model = gltf.scene;
     modelReference = model;
@@ -4652,8 +4887,79 @@ document.getElementById('resetViewBtn').addEventListener('click', () => {
 
 }
 
-// 預設載入插底盒
+// 包裝款式與 3D 模型連動
+
+const boxStyleSelect =
+    document.getElementById('boxStyle');
+
+let lastStyle1Model = 'box';
+
+function switchPackagingStyle() {
+
+    const selectedStyle = boxStyleSelect.value;
+
+// 更新包裝款式說明
+document.getElementById('boxStyleHint').textContent =
+    selectedStyle === 'style1'
+    ? '適合餅乾、鳳梨酥、蛋捲等單品或長條型糕點。'
+    : '適合綜合糕點、手工甜點及多品項組合禮盒。';
+    const modelSwitch =
+        document.querySelector('.model-switch');
+
+    const switchTitle =
+        modelSwitch.previousElementSibling;
+
+    // 款式一：插底盒
+    if (selectedStyle === 'style1') {
+
+        modelSwitch.style.display = '';
+        switchTitle.style.display = '';
+
+        if (currentModel !== lastStyle1Model) {
+            loadPackagingModel(lastStyle1Model);
+        }
+
+        document.querySelectorAll('.model-switch button')
+            .forEach(button => {
+                button.classList.toggle(
+                    'active',
+                    button.dataset.model === lastStyle1Model
+                );
+            });
+
+    }
+
+    // 款式二：雙開門式禮盒
+    else if (selectedStyle === 'style2') {
+
+        if (
+            currentModel === 'box' ||
+            currentModel === 'reverse'
+        ) {
+            lastStyle1Model = currentModel;
+        }
+
+        modelSwitch.style.display = 'none';
+        switchTitle.style.display = 'none';
+
+        if (currentModel !== 'doubleDoor') {
+            loadPackagingModel('doubleDoor');
+        }
+
+    }
+
+    updatePreview();
+
+}
+
+boxStyleSelect.addEventListener(
+    'change',
+    switchPackagingStyle
+);
+
+// 初始載入
 loadPackagingModel('box');
+switchPackagingStyle();
 
 // 重設角度
 document.getElementById('resetViewBtn')
