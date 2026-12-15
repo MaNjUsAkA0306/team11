@@ -4,7 +4,7 @@
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
   <title>
-   這人太懶沒取名字
+   盒而為一
   </title>
   <style>
    :root {
@@ -2358,6 +2358,57 @@ img {
 
 }
 
+/* 禮盒轉換尺寸資訊 */
+
+.conversion-sizes {
+    margin-top: 12px;
+    padding: 14px;
+    background: #f4f5f0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.conversion-sizes strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.conversion-sizes div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.conversion-sizes small {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.estimate {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+#selectionText {
+    white-space: pre-line;
+    line-height: 1.8;
+}
+
+#sizeDetail:disabled {
+    appearance: none;
+    -webkit-appearance: none;
+    opacity: 1;
+    cursor: default;
+    color: inherit;
+    background-image: none;
+}
+
   </style>
  </head>
  <body>
@@ -2623,10 +2674,27 @@ img {
         </option>
        </select>
       </div>
-	<div class="field">
-    <label for="sizeDetail">選擇實際規格</label>
-    <select id="sizeDetail">
+<div class="field">
+    <label for="sizeDetail">物流箱規格</label>
+
+    <select id="sizeDetail" disabled>
     </select>
+
+    <div class="conversion-sizes">
+        <strong>禮盒轉換尺寸（外徑）</strong>
+
+        <div>
+            <span>原比例轉換</span>
+            <span id="originalGiftSize"></span>
+        </div>
+
+        <div>
+            <span>方變長轉換</span>
+            <span id="longGiftSize"></span>
+        </div>
+
+        <small id="conversionHint"></small>
+    </div>
 </div>
       <div class="field">
        <label for="quantity">
@@ -2903,9 +2971,9 @@ img {
 
 <div class="model-switch">
 
-    <button type="button" data-model="longToSquare" disabled>
-        原比例轉換
-    </button>
+<button type="button" data-model="reverse">
+    原比例轉換
+</button>
 
     <button type="button" data-model="box" class="active">
         方變長轉換
@@ -3119,7 +3187,6 @@ document.getElementById('closePreviewBtn').addEventListener('click', () => {
 const sizeOptions = {
     '小型': [
         '外徑 19 × 16 × 6cm (內徑 18 × 15 × 5.2cm)',
-        '外徑 21 × 15 × 6cm (內徑 20 × 14 × 5.2cm)'
     ],
 
     '中型': [
@@ -3148,33 +3215,54 @@ function updateSizeDetails() {
     });
 }
 
+function getConversionSizes() {
 
-/* 更新紙箱尺寸文字 */
-
-function updateDimensionLabels() {
-
-
-    const selectedSize = sizeDetail.value;
-
-    // 從規格文字取得外徑
-    const match = selectedSize.match(
+    const match = sizeDetail.value.match(
         /外徑\s*([\d.]+)\s*[×x]\s*([\d.]+)\s*[×x]\s*([\d.]+)/
     );
 
-    if (!match) return;
+    const logistics = match
+        ? match.slice(1, 4).map(Number)
+        : null;
 
-    const [width, length, height] = match.slice(1, 4);
+    const confirmed = logistics &&
+        logistics.join(',') === '19,16,6';
 
-    document.getElementById('dimensionWidth').textContent =
-        `Width: ${width} cm`;
+    return {
+        logistics: logistics,
+        original: confirmed ? [19, 16, 6] : null,
+        long: confirmed ? [35, 6, 6] : null
+    };
+}
 
-    document.getElementById('dimensionLength').textContent =
-        `Length: ${length} cm`;
+function formatSize(dim) {
+    return dim
+        ? dim.join(' × ') + ' cm'
+        : '待確認';
+}
 
-    document.getElementById('dimensionHeight').textContent =
-        `Height: ${height} cm`;
+function updateConversionSizes() {
 
+    const dims = getConversionSizes();
+
+    document.getElementById('originalGiftSize')
+        .textContent = formatSize(dims.original);
+
+    document.getElementById('longGiftSize')
+        .textContent = formatSize(dims.long);
+
+    document.getElementById('conversionHint')
+        .textContent = dims.long
+        ? '同一物流箱可自由選擇兩種摺法。'
+        : '此規格的禮盒轉換尺寸尚待確認。';
+}
+
+/* 更新紙箱尺寸文字 */
+function updateDimensionLabels() {
+
+    // 尺標統一交由 Three.js 渲染迴圈更新
     renderDimensionOverlay();
+
 }
 
 
@@ -3254,16 +3342,19 @@ function updatePreview() {
 
     // 更新實際外徑比例
     updateBoxGeometry();
+    updateConversionSizes();
 
-    // 更新選擇摘要
-    selection.textContent =
-    size.value.split('｜')[0] +
-    '・' +
-    sizeDetail.value +
-    '・' +
-    qty.value +
-    ' 個' +
-    finish.value;
+// 更新選擇摘要
+
+const dims = getConversionSizes();
+
+selection.textContent =
+    '物流箱：' + sizeDetail.value + '\n' +
+    '原比例：' + formatSize(dims.original) + '\n' +
+    '方變長：' + formatSize(dims.long) + '\n' +
+    '數量：' + (qty.value
+        ? qty.value + ' 個'
+        : '尚未輸入');
 
 // 更新旋轉
 updateRotation();
@@ -3914,7 +4005,9 @@ document.getElementById('quoteBtn').addEventListener('click', () => {
 
 const message =
     `包裝類型：${size.value}；` +
-    `實際尺寸：${sizeDetail.value}；` +
+    `物流箱規格：${sizeDetail.value}；` +
+    `原比例禮盒：${formatSize(getConversionSizes().original)}；` +
+    `方變長禮盒：${formatSize(getConversionSizes().long)}；` +
     `數量：${quantity} 個；` +
     `顏色：${currentColor}；` +
     `外觀：${finish.value}。`;
@@ -4039,22 +4132,43 @@ let animationDirection = 1;
 let animationPlaying = false;
 
 window.updateGLBColor = (color) => {
- if (!modelReference) return;
 
- modelReference.traverse((child) => {
-  if (!child.isMesh) return;
+    if (!modelReference) return;
 
-  const materials = Array.isArray(child.material)
-   ? child.material
-   : [child.material];
+    modelReference.traverse((child) => {
 
-  materials.forEach((material) => {
-   if (material.name === 'Exterior') {
-    material.color.set(color);
-    material.needsUpdate = true;
-   }
-  });
- });
+        if (!child.isMesh) return;
+
+        const materials = Array.isArray(child.material)
+            ? child.material
+            : [child.material];
+
+        materials.forEach((material) => {
+
+            if (!material || !material.color) return;
+
+            // 方變長轉換
+            if (
+                currentModel === 'box' &&
+                material.name === 'Exterior'
+            ) {
+                material.color.set(color);
+                material.needsUpdate = true;
+            }
+
+            // 原比例轉換
+            if (
+                currentModel === 'reverse' &&
+                material.name === 'Exterior.001'
+            ) {
+                material.color.set(color);
+                material.needsUpdate = true;
+            }
+
+        });
+
+    });
+
 };
 
 // ===== 真實 3D 模型尺規 =====
@@ -4068,14 +4182,59 @@ let dimensionBoundsFrame = null;
 
 function updateThreeDimensions() {
 
-    // 判斷目前是否需要顯示尺規
+    const dims = getConversionSizes();
+
+    const isLogistics =
+        currentFrame === 1;
+
+    const isGift =
+        currentFrame === endFrame;
+
+    let activeDimensions = null;
+
+    // 初始物流箱
+    if (isLogistics) {
+        activeDimensions = dims.logistics;
+    }
+
+    // 禮盒完成
+    else if (isGift) {
+
+        // 方變長轉換
+        if (currentModel === 'box') {
+            activeDimensions = dims.long;
+        }
+
+        // 原比例轉換
+        else if (currentModel === 'reverse') {
+            activeDimensions = dims.original;
+        }
+
+    }
+
+    // 更新尺標文字
+    if (activeDimensions) {
+
+        const [width, length, height] =
+            activeDimensions;
+
+        document.getElementById('dimensionWidth')
+            .textContent = `Width: ${width} cm`;
+
+        document.getElementById('dimensionLength')
+            .textContent = `Length: ${length} cm`;
+
+        document.getElementById('dimensionHeight')
+            .textContent = `Height: ${height} cm`;
+
+    }
+
+    // 判斷是否顯示尺標
     const visible =
+        activeDimensions &&
         modelReference &&
         !animationPlaying &&
-        (
-            (dimensionMode === 'logistics' && currentFrame === 1) ||
-            (dimensionMode === 'gift' && currentFrame === endFrame)
-        );
+        (isLogistics || isGift);
 
     const w = container.clientWidth;
     const h = container.clientHeight;
@@ -4240,28 +4399,29 @@ const modelConfigs = {
         endFrame: 310
     },
 
-    longToSquare: {
-        url: './Models/longToSquare.glb',
+    reverse: {
+        url: './Models/reversse.glb',
+
+        animationName: 'ArmatureAction.002',
 
         steps: [
-            1, 50, 90, 130, 170,
-            190, 230, 270, 310, 330
+            1, 60, 120, 160, 170,
+            190, 250, 310, 370
         ],
 
         labels: [
             '初始',
             '頂部展開',
             '底部展開',
-            '結構展開',
             '完全攤平',
             '翻轉',
+            '摺盒準備',
             '初步結構',
-            '結構成型',
-            '頂部成型',
+            '頂部完成',
             '禮盒完成'
         ],
 
-        endFrame: 330
+        endFrame: 370
     }
 
 };
@@ -4389,7 +4549,15 @@ gltf.animations.forEach((clip, index) => {
 // 設定第一個動畫
 if (gltf.animations.length > 0) {
 
-    animationAction = mixer.clipAction(gltf.animations[0]);
+    const config = modelConfigs[modelKey];
+
+const selectedClip = config.animationName
+    ? gltf.animations.find(
+        clip => clip.name === config.animationName
+      ) || gltf.animations[0]
+    : gltf.animations[0];
+
+animationAction = mixer.clipAction(selectedClip);
 
     animationAction.setLoop(THREE.LoopOnce, 1);
     animationAction.clampWhenFinished = true;
