@@ -2544,6 +2544,47 @@ img {
     }
 }
 
+/* 修正 3D 預覽區無法向下捲動 */
+
+/* 電腦版 */
+@media (min-width: 801px) {
+
+    .preview-stage {
+        height: calc(100dvh - 72px);
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-bottom: 30px;
+        justify-content: flex-start;
+    }
+
+    .preview-stage > * {
+        flex-shrink: 0;
+    }
+
+}
+
+/* 手機版 */
+@media (max-width: 800px) {
+
+    .preview-stage {
+        position: relative;
+        top: auto;
+        height: auto !important;
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+        padding-bottom: 20px;
+    }
+
+}
+
+/* 確保整個預覽頁面可以捲動 */
+#previewPage {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
   </style>
  </head>
  <body>
