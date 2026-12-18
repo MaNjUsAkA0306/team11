@@ -3074,28 +3074,26 @@ img {
     width: 100% !important;
     text-align: center !important;
 }
-@media (max-width: 800px) {
-    .color-dock {
-        width: 200px;
-        max-width: 75vw;
-    }
+@media (max-width: 600px) {
 
+    /* 側拉按鈕縮小 */
     .color-dock-toggle {
-        font-size: 13px;
-        padding: 8px;
-    }
-
-    .color-dock-content {
-        padding: 12px;
-    }
-
-    .color-dock-content label {
-        font-size: 13px;
-    }
-
-    .color-dock-content button {
+        width: 32px;
+        min-width: 32px;
+        padding: 8px 4px;
         font-size: 12px;
     }
+
+    /* 選單收合時完全隱藏 */
+    .color-dock:not(.open) .color-dock-content {
+        display: none;
+    }
+
+    /* 選單展開時才顯示 */
+    .color-dock.open .color-dock-content {
+        display: block;
+    }
+
 }
   </style>
  </head>
