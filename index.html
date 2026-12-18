@@ -153,11 +153,37 @@ html, body {
     transform:translateY(-120%);
 }
 .brand-group {
+    gap:6px;
     display:flex;
     align-items: center;
     justify-self:start;
 }
+.group {
+    gap:6px;
+    display:flex;
+    align-items: center;
+    text-decoration: none;
+}
+.group .logo {
+    width: 120px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-right:12px;
+}
+.brand-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
 
+.brand-info .brand {
+    margin: 0;
+}
+
+.brand-info p {
+    margin: 5px 0 0;
+}
 .logo {
     width: 55px;
     height: auto;
@@ -218,7 +244,7 @@ html, body {
     font-weight:700
 }
 .hero h1 {
-    font-family:Georgia,"Noto Serif TC",serif;
+    font-family:noto sans TC medium;
     font-size:clamp(38px,5vw,64px);
     line-height:1.2;
     letter-spacing:.04em;
@@ -268,7 +294,7 @@ html, body {
     margin:0 auto 45px
 }
 .section-head h2 {
-    font-family:Georgia,"Noto Serif TC",serif;
+    font-family:noto sans TC medium;
     font-size:35px;
     margin:12px 0
 }
@@ -409,7 +435,7 @@ html, body {
     align-items:start
 }
 .custom-copy h2 {
-    font-family:Georgia,"Noto Serif TC",serif;
+    font-family:noto sans TC medium;
     font-size:36px;
     line-height:1.3;
     margin:12px 0
@@ -633,7 +659,7 @@ html, body {
     display:grid;
     place-items:center;
     color:white;
-    font-family:Georgia,serif;
+    font-family:noto sans TC medium;
     letter-spacing:.1em;
     transform:rotate(-5deg);
     transition:.25s
@@ -715,24 +741,37 @@ html, body {
     color:#e3a27c
 }
 .how-grid {
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:25px
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    width: 100%;
+    box-sizing: border-box;
 }
+
 .how-item {
     border-top:1px solid #657267;
     padding-top:20px
 }
+.how-item img {
+    width: 100%;
+    max-width: 245px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0px auto 20px;
+}
 .how-item span {
     font-family:noto sans TC medium;
     color:#e3a27c;
-    font-size:28px
+    font-size:42px
 }
 .how-item h3 {
+    text-align: center;
     font-size:15px;
     margin:15px 0 8px
 }
 .how-item p {
+    text-align: center;
     font-size:12px;
     line-height:1.8;
     color:#c3cbc1
@@ -747,7 +786,7 @@ html, body {
 }
 .faq summary {
     cursor:pointer;
-    font-size:14px;
+    font-size:22px;
     font-weight:700
 }
 .faq p {
@@ -762,7 +801,7 @@ html, body {
     text-align:center
 }
 .cta h2 {
-    font-family:Georgia,"Noto Serif TC",serif;
+    font-family:noto sans TC medium;
     font-size:32px;
     margin:0 0 12px
 }
@@ -783,6 +822,9 @@ html, body {
 .footer p {
     color:#aeb9ad;
     line-height:1.8
+}
+.footer a {
+    font-size:16px;
 }
 .footer-links {
     display:flex;
@@ -1096,7 +1138,7 @@ img {
 }
 
 .brand-text {
-    font-family: Georgia, serif;
+    font-family:noto sans TC medium;
     letter-spacing: .15em;
     font-size: 17px;
     color: #fff;
@@ -2800,10 +2842,95 @@ img {
 .custom-copy.show .step:nth-child(3) {
   transition-delay: 0.6s;
 }
+/* 客製工具由右往左淡入 */
+.config {
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.config.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+/* 流程區塊由下往上淡入 */
+.how-item {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.how-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 每個區塊間隔 0.2 秒 */
+.how-item:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.how-item:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.how-item:nth-child(3) {
+    transition-delay: 0.4s;
+}
+
+.how-item:nth-child(4) {
+    transition-delay: 0.6s;
+}
+/* FAQ 由左往右淡入 */
+.faq details {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.faq details.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 依序出現，每個間隔 0.2 秒 */
+.faq details:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.faq details:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.faq details:nth-child(3) {
+    transition-delay: 0.4s;
+}
+/* CTA 由下往上淡入 */
+.cta {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.cta.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* Hero Zoom In */
+.hero {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.hero.show {
+  opacity: 1;
+  transform: scale(1);
+}
   </style>
  </head>
  <body>
-  <div class="topline">
+  <div class="topline" id="home">
   <div class="topline-text">
     給小型點心作坊的包裝提案｜讓每一次寄送，都成為一份禮物
   </div>
@@ -2840,7 +2967,7 @@ img {
    </a>
   </header>
   <main>
-   <section class="hero" id="home">
+   <section class="hero" >
     <div>
      <div class="eyebrow">
       ONE BOX, TWO PURPOSES
@@ -3401,9 +3528,7 @@ img {
     </div>
     <div class="how-grid">
      <div class="how-item">
-      <span>
-       01
-      </span>
+      <img src="Mateirals/123.jpg">
       <h3>
        店家挑選規格
       </h3>
@@ -3412,9 +3537,7 @@ img {
       </p>
      </div>
      <div class="how-item">
-      <span>
-       02
-      </span>
+      <img src="Mateirals/123.jpg">
       <h3>
        加入品牌識別
       </h3>
@@ -3423,9 +3546,7 @@ img {
       </p>
      </div>
      <div class="how-item">
-      <span>
-       03
-      </span>
+      <img src="Mateirals/123.jpg">
       <h3>
        包裝寄送商品
       </h3>
@@ -3434,9 +3555,7 @@ img {
       </p>
      </div>
      <div class="how-item">
-      <span>
-       04
-      </span>
+      <img src="Mateirals/123.jpg">
       <h3>
        翻轉成為禮盒
       </h3>
@@ -3464,7 +3583,7 @@ img {
        這個包裝真的可以同時當物流箱與禮盒嗎？
       </summary>
       <p>
-       本網站呈現的是一箱兩用的設計概念，實際結構仍需依商品重量、尺寸、運送測試與紙材強度進行打樣驗證
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;本網站呈現的是一箱兩用的設計概念，實際結構仍需依商品重量、尺寸、運送測試與紙材強度進行打樣驗證
       </p>
      </details>
      <details>
@@ -3472,7 +3591,7 @@ img {
        小型作坊也能客製品牌外觀嗎？
       </summary>
       <p>
-       概念上以共用箱型搭配貼紙、紙套等方式降低客製門檻；實際最低訂購量與製作費用需依供應商規格確認
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;概念上以共用箱型搭配貼紙、紙套等方式降低客製門檻；實際最低訂購量與製作費用需依供應商規格確認
       </p>
      </details>
      <details>
@@ -3480,7 +3599,7 @@ img {
        目前可以直接下單嗎？
       </summary>
       <p>
-       目前為網站原型展示，尚未串接付款、正式報價或訂單系統。你可以先使用客製工具整理需求
+       &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;目前為網站原型展示，尚未串接付款、正式報價或訂單系統。你可以先使用客製工具整理需求
       </p>
      </details>
     </div>
@@ -3499,29 +3618,26 @@ img {
   </main>
   <footer class="footer">
    <div>
-   <!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱-->
-    <div class="brand">
-     盒而為一
+    <a class="group">
+    <img src="Mateirals/Iogo.png" class="logo">
+
+    <div class="brand-info">
+        <div class="brand">盒而為一</div>
+
+        <p>
+            BOX TO GIFT &middot; PACKAGING STUDIO
+            <br/>
+            為小型點心作坊思考更靈活的包裝方式。
+        </p>
     </div>
-    <p>
-     BOX TO GIFT &middot; PACKAGING STUDIO
-     <br/>
-     為小型點心作坊思考更靈活的包裝方式。
-    </p>
+</a>
    </div>
+   
    <div class="footer-links">
-    <a href="#concept">
-     設計理念
+    <a href="#home">
+     回到上方
     </a>
-    <a href="#products">
-     包裝款式
-    </a>
-    <a href="#custom">
-     客製工具
-    </a>
-    <a href="#faq">
-     常見問題
-    </a>
+
    </div>
   </footer>
   <div class="toast" id="toast" role="status">
@@ -5489,7 +5605,7 @@ window.addEventListener('scroll', () => {
 </script>
 <script>
 const animatedItems = document.querySelectorAll(
-    '.feature, .product, .section-head, .custom-copy'
+    '.feature, .hero, .product, .section-head, .cta, .custom-copy, .config, .how-item, .faq details'
 );
 
 const observer = new IntersectionObserver((entries) => {
