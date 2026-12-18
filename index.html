@@ -3075,11 +3075,10 @@ img {
     text-align: center !important;
 }
 @media (max-width: 600px) {
-    
+
     .color-dock {
         top: 35%;
     }
-}
 
     /* 側拉按鈕縮小 */
     .color-dock-toggle {
@@ -3097,6 +3096,19 @@ img {
     /* 選單展開時才顯示 */
     .color-dock.open .color-dock-content {
         display: block;
+    }
+     #colorPickerPanel {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        transform: none !important;
+
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
     }
 
 }
