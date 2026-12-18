@@ -16,10 +16,71 @@
     --orange:#d98255;
     --muted:#777d73;
     --line:#dedfd5;
-    --white:#fff
+    --white:#fff;
+    --h1-size:clamp(38px,5vw,64px);
+    --h2-size:clamp(28px,3vw,40px);
+    --h3-size:clamp(20px,2vw,28px);
+    --p-size:clamp(14px,1.2vw,18px);
+    --small-size:clamp(8px,1vw,10px);
 }
+h1 {
+    font-size:var(--h1-size) !important;
+}
+
+h2 {
+    font-size:var(--h2-size) !important;
+}
+
+h3 {
+    font-size:var(--h3-size) !important;
+}
+
+p {
+    font-size:var(--p-size) !important;
+}
+
+small {
+    font-size:var(--small-size) !important;
+}
+
 * {
     box-sizing:border-box
+}
+.product-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 0 5px;
+}
+
+.product-info-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-info-text h3 {
+    margin: 20px 0 7px;
+}
+
+.product-info-text p {
+    margin: 0;
+}
+
+.product-info-btn {
+    flex-shrink: 0;
+    display: inline-block;
+    padding: 11px 16px;
+    background: var(--green);
+    color: white !important;
+    border-radius: 5px;
+    font-size: 14px !important;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.product-info-btn:hover {
+    background: var(--ink);
 }
 html {
     scroll-behavior:smooth
@@ -45,23 +106,56 @@ button,input,select {
     font-size:12px;
     letter-spacing:.08em
 }
+.topline {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.topline-text {
+  display: inline-block;
+  padding-left: 100%;
+  animation: marquee 8s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+html, body {
+  overflow-x: hidden;
+}
 .nav {
     height:76px;
-    display:flex;
+    display:grid;
+    grid-template-columns: 1.5fr 2fr 1.5fr;
     align-items:center;
-    justify-content:space-between;
     padding:0 7%;
     background:rgba(247,245,238,.96);
     border-bottom:1px solid var(--line);
-    position:sticky;
-    top:0;
-    z-index:10
+
+    position:fixed;
+    top:35px;
+    left:0;
+    width:100%;
+    z-index:100;
+
+    transition:transform .3s ease;
+}
+
+.nav.hide {
+    transform:translateY(-120%);
 }
 .brand-group {
-    display: flex;
+    display:flex;
     align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
+    justify-self:start;
 }
 
 .logo {
@@ -86,7 +180,9 @@ button,input,select {
 .navlinks {
     display:flex;
     gap:32px;
-    font-size:13px;
+    font-size:16px;
+    justify-content:center;
+    gap:32px;
     color:#59645b
 }
 .navlinks a:hover {
@@ -99,6 +195,7 @@ button,input,select {
     padding:13px 22px;
     border-radius:3px;
     cursor:pointer;
+    justify-self:end;
     transition:.2s
 }
 .navbtn:hover,.primary:hover {
@@ -110,11 +207,12 @@ button,input,select {
     grid-template-columns:1fr 1fr;
     min-height:590px;
     padding:65px 9% 70px;
+    padding-top: 10%;
     align-items:center;
     gap:4%
 }
 .eyebrow {
-    font-size:11px;
+    font-size:12px;
     letter-spacing:.2em;
     color:var(--orange);
     font-weight:700
@@ -145,10 +243,10 @@ button,input,select {
     border:1px solid var(--green);
     padding:12px 20px;
     border-radius:3px;
-    font-size:13px
+    font-size:16px
 }
 .hero-note {
-    font-size:11px;
+    font-size:14px;
     color:var(--muted);
     margin-top:20px
 }
@@ -162,7 +260,7 @@ button,input,select {
     overflow:hidden;
 }
 .section {
-    padding:85px 9%
+    padding:85px 9%;
 }
 .section-head {
     text-align:center;
@@ -207,7 +305,7 @@ button,input,select {
 }
 .feature .num {
     font-family:noto sans TC medium;
-    font-size:30px;
+    font-size:42px;
     color:var(--orange)
 }
 .feature h3 {
@@ -234,7 +332,7 @@ button,input,select {
 }
 .product-visual {
     height:220px;
-    background:#f0e7d8;
+    background:#e9ede5;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -269,7 +367,7 @@ button,input,select {
     letter-spacing:.15em
 }
 .product:nth-child(2) .product-visual {
-    background:#e4e9df
+    background:#e9ede5
 }
 .product:nth-child(2) .mini-box {
     background:#71836a;
@@ -290,7 +388,7 @@ button,input,select {
 }
 .product h3 {
     font-size:17px;
-    margin:20px 5px 7px
+    margin:32px 5px 7px
 }
 .product p {
     font-size:12px;
@@ -324,18 +422,20 @@ button,input,select {
 .steps {
     margin-top:30px;
     display:grid;
-    gap:16px
+    gap:30px
 }
 .step {
     display:flex;
-    gap:13px;
+    gap:12px;
     align-items:flex-start;
-    font-size:13px;
-    line-height:1.7
+    font-size:16px;
+    line-height:1.6
 }
 .step b {
-    width:27px;
-    height:27px;
+    width:48px;
+    height:48px;
+    font-size:28px;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
     display:grid;
     place-items:center;
     background:var(--sage);
@@ -357,7 +457,7 @@ button,input,select {
 }
 .field label {
     display:block;
-    font-size:12px;
+    font-size:16px;
     font-weight:700;
     margin-bottom:8px
 }
@@ -597,7 +697,7 @@ button,input,select {
 .estimate small {
     display:block;
     color:var(--muted);
-    font-size:10px;
+    font-size:14px !important;
     margin-top:3px
 }
 .config .primary {
@@ -731,6 +831,14 @@ button,input,select {
     .features,.product-grid {
         grid-template-columns:1fr
     }
+    .product-info {
+    gap: 8px;
+}
+
+.product-info-btn {
+    padding: 9px 10px;
+    font-size: 11px ;
+}
     .customizer {
         grid-template-columns:1fr;
         gap:30px
@@ -929,6 +1037,7 @@ img {
     transform-style: preserve-3d;
     transform: rotateX(-20deg) rotateY(-35deg);
     transition: background .3s;
+
 }
 
 .box-face {
@@ -2480,7 +2589,7 @@ img {
 .box-style-hint {
     display: block;
     margin-top: 8px;
-    font-size: 13px;
+    font-size: 14px !important;
     line-height: 1.6;
     color: #777e73;
 }
@@ -2511,7 +2620,7 @@ img {
 }
 
 .form-name {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 600;
     color: var(--ink);
     margin-top: 6px;
@@ -2584,13 +2693,114 @@ img {
     overflow-y: auto;
     overflow-x: hidden;
 }
+/* 三個特色區塊進場動畫 */
+.feature {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
 
+/* 進入畫面後顯示 */
+.feature.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 依序出現 */
+.feature:nth-child(1) {
+  transition-delay: 0s;
+}
+
+.feature:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.feature:nth-child(3) {
+  transition-delay: 0.2s;
+}
+/* 產品區塊進場動畫 */
+.product {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.product.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 兩個產品依序出現 */
+.product:nth-child(1) {
+  transition-delay: 0s;
+}
+
+.product:nth-child(2) {
+  transition-delay: 0.2s;
+}
+/* 標題區塊 zoom in */
+.section-head {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.section-head.show {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Custom 區塊：由左往右 */
+/* 分段式 Slide Left */
+.custom-copy .eyebrow,
+.custom-copy h2,
+.custom-copy > p,
+.custom-copy .step {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+/* 進入畫面後顯示 */
+.custom-copy.show .eyebrow,
+.custom-copy.show h2,
+.custom-copy.show > p,
+.custom-copy.show .step {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* 依序延遲出現 */
+.custom-copy.show .eyebrow {
+  transition-delay: 0s;
+}
+
+.custom-copy.show h2 {
+  transition-delay: 0.s;
+}
+
+.custom-copy.show > p {
+  transition-delay: 0s;
+}
+
+.custom-copy.show .step:nth-child(1) {
+  transition-delay: 0.2s;
+}
+
+.custom-copy.show .step:nth-child(2) {
+  transition-delay: 0.4s;
+}
+
+.custom-copy.show .step:nth-child(3) {
+  transition-delay: 0.6s;
+}
   </style>
  </head>
  <body>
   <div class="topline">
-   給小型點心作坊的包裝提案｜讓每一次寄送，都成為一份禮物
+  <div class="topline-text">
+    給小型點心作坊的包裝提案｜讓每一次寄送，都成為一份禮物
   </div>
+</div>
   <header class="nav">
 	<a class="brand-group" href="#home">
 
@@ -2726,42 +2936,40 @@ img {
     <div class="product-grid">
      <article class="product">
       <div class="product-visual dual-visual">
-
-    <div class="product-form">
+        <div class="product-form">
         <img src="Mateirals/款式一 方.png" alt="原比例禮盒">
         <div class="form-name">原比例型態</div>
-    </div>
-
-    <div class="product-form">
+        </div>
+      <div class="product-form">
         <img src="Mateirals/款式一 長.png" alt="長條禮盒">
         <div class="form-name">長條型態</div>
+      </div>
+        </div>
+      <div class="product-info">
+    <div class="product-info-text">
+        <h3>款式一 插底盒</h3>
+        <p>適合餅乾、鳳梨酥、蛋捲等單品或長條型糕點</p>
     </div>
 
+    <a href="#custom" class="product-info-btn" data-style="style1">
+        選擇此風格　&rarr;
+    </a>
 </div>
-      <h3>
-       款式一 插底盒
-      </h3>
-      <p>
-      適合餅乾、鳳梨酥、蛋捲等單品或長條型糕點
-      </p>
-      <a href="#custom" data-style="style1">
-    選擇此風格　&rarr;
-      </a>
      </article>
      <article class="product">
       <div class="product-visual">
       <!--圖二--><!--圖二--><!--圖二--><!--圖二--><!--圖二-->
        <img src="Mateirals/款式二.png">
       </div>
-      <h3>
-       款式二 雙開門式禮盒
-      </h3>
-      <p>
-	   適合綜合糕點、手工甜點及多品項組合禮盒
-      </p>
-      <a href="#custom" data-style="style2">
-    選擇此風格　&rarr;
-      </a>
+      <div class="product-info">
+    <div class="product-info-text">
+        <h3>款式二 雙開門式禮盒</h3>
+        <p>適合綜合糕點、手工甜點及多品項組合禮盒</p>
+    </div>
+
+    <a href="#custom" class="product-info-btn" data-style="style2">
+        選擇此風格　&rarr;
+    </a>
      </article> 
     </div>
    </section>
@@ -3002,7 +3210,6 @@ img {
 	</div>
       <div class="estimate">
        <div>
-        目前選擇
         <small id="selectionText">
          小型・100 個・品牌貼紙
         </small>
@@ -4339,6 +4546,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
+controls.rotateSpeed = 0.15;
 controls.enableZoom = true;
 controls.minDistance = 1;
 controls.maxDistance = 30;
@@ -4786,20 +4994,27 @@ function loadPackagingModel(modelKey) {
 
 function (gltf) {
 
-    if (loadID !== modelLoadID) return;
 
-    const model = gltf.scene;
-    modelReference = model;
+if (loadID !== modelLoadID) return;
 
-    // 模型放大兩倍
-    model.scale.setScalar(2);
+const model = gltf.scene;
 
-    scene3D.add(model);
+// 模型放大兩倍
+model.scale.setScalar(1);
+
+// 建立旋轉中心 Group
+const pivot = new THREE.Group();
+scene3D.add(pivot);
+
+pivot.add(model);
+
+// 讓後續程式繼續使用 pivot
+modelReference = pivot;
 
 // 初始化模型顏色
 window.updateGLBColor(currentColor);
 
-// 建立動畫控制器
+// 建立動畫控制器（保留原本 model）
 mixer = new THREE.AnimationMixer(model);
 
 console.log('GLB 動畫數量：', gltf.animations.length);
@@ -4819,18 +5034,18 @@ if (gltf.animations.length > 0) {
 
     const config = modelConfigs[modelKey];
 
-const selectedClip = config.animationName
-    ? gltf.animations.find(
-        clip => clip.name === config.animationName
-      ) || gltf.animations[0]
-    : gltf.animations[0];
+    const selectedClip = config.animationName
+        ? gltf.animations.find(
+            clip => clip.name === config.animationName
+          ) || gltf.animations[0]
+        : gltf.animations[0];
 
-animationAction = mixer.clipAction(selectedClip);
+    animationAction = mixer.clipAction(selectedClip);
 
     animationAction.setLoop(THREE.LoopOnce, 1);
     animationAction.clampWhenFinished = true;
 
-    // 停在第一幀，等待使用者操作
+    // 停在第一幀
     animationAction.play();
     animationAction.paused = true;
 
@@ -4841,12 +5056,19 @@ animationAction = mixer.clipAction(selectedClip);
     mixer.update(0);
 }
 
-// 自動計算模型大小與中心
+// 更新模型世界座標
+model.updateMatrixWorld(true);
+
+// 取得 Frame 1 整個模型的外框
 const bounds = new THREE.Box3().setFromObject(model);
 const center = bounds.getCenter(new THREE.Vector3());
 const size = bounds.getSize(new THREE.Vector3());
 
+// 將 Frame 1 幾何中心移至旋轉中心
 model.position.sub(center);
+model.updateMatrixWorld(true);
+
+pivot.updateMatrixWorld(true);
 
 // 自動調整相機距離
 const maxDimension = Math.max(size.x, size.y, size.z);
@@ -4858,20 +5080,20 @@ const distance = (
     maxDimension / (
         2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     ) / 2
-) / 0.75;
+) / 0.35;
 
-
-// 自動調整相機距離與預覽位置 
+// 相機位置
 camera.position.set(
-    distance * 1.00,
+    -distance * 1.00,
     distance * 0.78,
-    distance * 1.00
+    -distance * 1.00
 );
 
 camera.near = Math.max(maxDimension / 1000, 0.001);
 camera.far = maxDimension * 100;
 camera.updateProjectionMatrix();
 
+// 固定旋轉中心在原點
 controls.target.set(0, 0, 0);
 controls.update();
 
@@ -4893,6 +5115,11 @@ controls.update();
 
 // 儲存新的預設角度與位置
 controls.saveState();
+
+console.log('Blender 模型載入成功！');
+console.log('Frame 1 旋轉中心：', center);
+console.log('模型動畫數量：', gltf.animations.length);
+
 
 // 重設 Three.js 模型視角
 document.getElementById('resetViewBtn').addEventListener('click', () => {
@@ -5230,6 +5457,49 @@ document.querySelectorAll('a[data-style]').forEach(button => {
 
 });
 </script>
+<script>
+let lastScrollY = window.scrollY;
+const nav = document.querySelector('.nav');
 
+window.addEventListener('scroll', () => {
+    let currentScrollY = window.scrollY;
+
+    if (currentScrollY <= 50) {
+        nav.classList.remove('hide');
+        nav.style.top = '35px';
+    } 
+    else if (currentScrollY > lastScrollY) {
+        nav.classList.add('hide');
+        nav.style.top = '0px';
+    } 
+    else {
+        nav.classList.remove('hide');
+        nav.style.top = '0px';
+    }
+
+    lastScrollY = currentScrollY;
+});
+</script>
+<script>
+const animatedItems = document.querySelectorAll(
+    '.feature, .product, .section-head, .custom-copy'
+);
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    } else {
+      entry.target.classList.remove('show');
+    }
+  });
+}, {
+  threshold: 0.1
+});
+
+animatedItems.forEach(item => {
+  observer.observe(item);
+});
+</script>
  </body>
 </html>
