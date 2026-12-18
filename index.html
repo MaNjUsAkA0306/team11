@@ -961,7 +961,7 @@ img {
 }
 
 .preview-header {
-    height: 72px;
+    height: 84px;
     padding: 0 5%;
     display: flex;
     align-items: center;
@@ -994,7 +994,11 @@ img {
     color: var(--muted);
     letter-spacing: .15em;
 }
-
+.preview-title img{
+    position:relative;
+    width:50px;
+    height:auto;
+}
 .preview-status {
     color: var(--green);
     font-size: 12px;
@@ -1235,7 +1239,7 @@ img {
     padding: 9px 13px;
     cursor: pointer;
     border-radius: 3px;
-    font-size: 12px;
+    font-size: 16px;
 }
 
 .stage-actions button.view-active {
@@ -2495,7 +2499,7 @@ img {
 
 .animation-step-list button {
     padding: 10px 5px;
-    font-size: 11px;
+    font-size: 14px;
     text-align: center;
 }
 
@@ -3057,6 +3061,19 @@ img {
         max-height: calc(100dvh - 20px);
     }
 }
+
+
+.preview-title img {
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+.preview-title strong,
+.preview-title span {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+}
   </style>
  </head>
  <body>
@@ -3496,6 +3513,7 @@ img {
         	</button>
             <div class="preview-title">
         	<!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱--><!--下面這個是我們網站的名稱-->
+            <img src="Mateirals/Iogo.png">
             <strong>盒而為一</strong>
             <span>3D PACKAGING PREVIEW</span>
             </div>
