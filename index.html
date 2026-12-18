@@ -1796,14 +1796,26 @@ img {
 /* 手機版首頁導覽列 */
 @media (max-width: 800px) {
     .nav {
-        gap: 8px;
-        padding: 0 14px;
-    }
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
 
-    .brand-group {
-        gap: 7px;
-        min-width: 0;
-    }
+.brand-group {
+    grid-column: 1;
+    justify-self: start;
+}
+
+.navlinks {
+    display: none;
+}
+
+.navbtn {
+    grid-column: 2;
+    justify-self: end;
+    margin-left: auto;
+}
+
 
     .logo {
         width: 42px;
@@ -1822,12 +1834,7 @@ img {
         white-space: nowrap;
     }
 
-    .navbtn {
-        padding: 10px 11px;
-        font-size: 11px;
-        white-space: nowrap;
-    }
-
+    
     .hero {
         padding: 38px 6%;
         gap: 24px;
