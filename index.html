@@ -5805,6 +5805,7 @@ colorDockToggle.addEventListener('click', () => {
 
 const pickerPanel = document.getElementById('colorPickerPanel');
 const pickerHeader = pickerPanel.querySelector('.picker-header');
+document.body.appendChild(pickerPanel);
 
 let dragging = false;
 let startLeft = 0;
@@ -5823,12 +5824,17 @@ customColorBtn.addEventListener('click', () => {
         /* 手機版：固定貼齊螢幕底部 */
         if (window.innerWidth <= 600) {
 
-            pickerPanel.style.left = '0px';
-            pickerPanel.style.top = 'auto';
-            pickerPanel.style.bottom = '0px';
-            pickerPanel.style.right = '0px';
+    pickerPanel.style.position = 'fixed';
+    pickerPanel.style.left = '0';
+    pickerPanel.style.right = '0';
+    pickerPanel.style.top = 'auto';
+    pickerPanel.style.bottom = '0';
+    pickerPanel.style.transform = 'none';
 
-        } 
+    pickerPanel.style.width = '100vw';
+    pickerPanel.style.maxWidth = '100vw';
+
+}
 
         /* 電腦版：維持原本定位 */
         else {
@@ -5864,7 +5870,7 @@ customColorBtn.addEventListener('click', () => {
 /* 按住整個標題列拖曳 */
 
 pickerHeader.addEventListener('pointerdown', event => {
-
+    if (window.innerWidth <= 600) return;
     if (event.target.closest('#closeColorPicker')) return;
     if (event.button !== 0) return;
 
