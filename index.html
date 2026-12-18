@@ -3010,11 +3010,12 @@ img {
 /* ===== 自訂顏色面板 ===== */
 
 #colorPickerPanel {
-    position: fixed !important;
-    top: 50%;
+    position: fixed;
+    top: auto;
     left: 60px;
     right: auto;
-    transform: translateY(-50%) !important;
+    bottom: auto;
+    transform: none;
 
     width: 340px;
     max-width: calc(100vw - 80px);
@@ -3848,8 +3849,6 @@ let currentColor = '#CDA779';
 let rotateX = -20;
 let rotateY = -35;
 let isDragging = false;
-let startX = 0;
-let startY = 0;
 let giftMode = false;
 
 let uploadedImageURL = null;
@@ -5801,17 +5800,21 @@ colorDockToggle.addEventListener('click', () => {
 });
 </script>
 <script>
+
 /* 自訂顏色視窗拖曳 */
 
 const pickerPanel = document.getElementById('colorPickerPanel');
 const pickerHeader = pickerPanel.querySelector('.picker-header');
+
 document.body.appendChild(pickerPanel);
 
 let dragging = false;
+let startX = 0;
+let startY = 0;
 let startLeft = 0;
 let startTop = 0;
 
-/* 開啟面板時定位在側邊工具旁 */
+/* 開啟面板時定位 */
 
 customColorBtn.addEventListener('click', () => {
 
@@ -5819,36 +5822,32 @@ customColorBtn.addEventListener('click', () => {
 
         if (pickerPanel.hidden) return;
 
+        pickerPanel.style.position = 'fixed';
         pickerPanel.style.transform = 'none';
 
-        /* 手機版：固定貼齊螢幕底部 */
         if (window.innerWidth <= 600) {
 
-    pickerPanel.style.position = 'fixed';
-    pickerPanel.style.left = '0';
-    pickerPanel.style.right = '0';
-    pickerPanel.style.top = 'auto';
-    pickerPanel.style.bottom = '0';
-    pickerPanel.style.transform = 'none';
+            pickerPanel.style.left = '0px';
+            pickerPanel.style.right = '0px';
+            pickerPanel.style.top = 'auto';
+            pickerPanel.style.bottom = '0px';
+            pickerPanel.style.width = '100vw';
+            pickerPanel.style.maxWidth = '100vw';
 
-    pickerPanel.style.width = '100vw';
-    pickerPanel.style.maxWidth = '100vw';
-
-}
-
-        /* 電腦版：維持原本定位 */
-        else {
+        } else {
 
             pickerPanel.style.bottom = 'auto';
             pickerPanel.style.right = 'auto';
+            pickerPanel.style.width = '';
+            pickerPanel.style.maxWidth = '';
 
             const rect = colorDock.getBoundingClientRect();
 
             const width = pickerPanel.offsetWidth;
             const height = pickerPanel.offsetHeight;
 
-            let left = rect.right + 12;
-            let top = rect.top;
+            let left = rect.right + 40;
+            let top = rect.top + 80;
 
             if (left + width > window.innerWidth - 10) {
                 left = window.innerWidth - width - 10;
@@ -5867,9 +5866,10 @@ customColorBtn.addEventListener('click', () => {
 
 });
 
-/* 按住整個標題列拖曳 */
+/* 開始拖曳 */
 
 pickerHeader.addEventListener('pointerdown', event => {
+
     if (window.innerWidth <= 600) return;
     if (event.target.closest('#closeColorPicker')) return;
     if (event.button !== 0) return;
@@ -5884,7 +5884,10 @@ pickerHeader.addEventListener('pointerdown', event => {
     startLeft = rect.left;
     startTop = rect.top;
 
-    pickerPanel.style.transform = 'none';
+    pickerPanel.style.left = rect.left + 'px';
+    pickerPanel.style.top = rect.top + 'px';
+    pickerPanel.style.right = 'auto';
+    pickerPanel.style.bottom = 'auto';
 
     pickerHeader.setPointerCapture(event.pointerId);
 
@@ -5892,17 +5895,17 @@ pickerHeader.addEventListener('pointerdown', event => {
 
 });
 
-/* 移動面板 */
+/* 拖曳移動 */
 
 pickerHeader.addEventListener('pointermove', event => {
 
     if (!dragging) return;
 
-    const maxLeft = window.innerWidth - pickerPanel.offsetWidth;
-    const maxTop = window.innerHeight - pickerPanel.offsetHeight;
-
     const left = startLeft + event.clientX - startX;
     const top = startTop + event.clientY - startY;
+
+    const maxLeft = window.innerWidth - pickerPanel.offsetWidth;
+    const maxTop = window.innerHeight - pickerPanel.offsetHeight;
 
     pickerPanel.style.left =
         Math.max(0, Math.min(left, maxLeft)) + 'px';
@@ -5912,7 +5915,7 @@ pickerHeader.addEventListener('pointermove', event => {
 
 });
 
-/* 放開滑鼠 */
+/* 結束拖曳 */
 
 function stopDragging() {
     dragging = false;
@@ -5920,6 +5923,7 @@ function stopDragging() {
 
 pickerHeader.addEventListener('pointerup', stopDragging);
 pickerHeader.addEventListener('pointercancel', stopDragging);
+
 </script>
  </body>
 </html>
