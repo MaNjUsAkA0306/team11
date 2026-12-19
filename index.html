@@ -114,9 +114,9 @@ button,input,select {
 }
 
 .topline-text {
-  display: inline-block;
-  padding-left: 100%;
-  animation: marquee 8s linear infinite;
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee var(--marquee-duration, 8s) linear infinite;
 }
 
 @keyframes marquee {
@@ -2792,13 +2792,13 @@ img {
   transition-delay: 0.2s;
 }
 /* 標題區塊 zoom in */
-.tion-head {
+.section-head {
   opacity: 0;
   transform: scale(0.85);
   transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.tion-head.show {
+.section-head.show {
   opacity: 1;
   transform: scale(1);
 }
@@ -3047,7 +3047,7 @@ img {
     cursor: grabbing;
 }
 
-#cloolorPicker {
+#closeColorPicker {
     cursor: pointer;
     position: relative;
     z-index: 2;
@@ -3224,7 +3224,7 @@ img {
       <div class="num">
        02
       </div>
-	  <img src="Mateirals/second.png" class="feature-Icon">
+	  <img src="Mateirals/SEC0ND.png" class="feature-Icon">
       <h3>
        共用包裝結構
       </h3>
@@ -5928,6 +5928,22 @@ function stopDragging() {
 pickerHeader.addEventListener('pointerup', stopDragging);
 pickerHeader.addEventListener('pointercancel', stopDragging);
 
+</script>
+<script>
+    const marquee = document.querySelector('.topline-text');
+
+function updateMarqueeSpeed() {
+    const distance = marquee.parentElement.offsetWidth + marquee.offsetWidth;
+    const speed = 250; // 每秒移動 100px
+
+    marquee.style.setProperty(
+        '--marquee-duration',
+        `${distance / speed}s`
+    );
+}
+
+updateMarqueeSpeed();
+window.addEventListener('resize', updateMarqueeSpeed);
 </script>
  </body>
 </html>
