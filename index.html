@@ -5959,5 +5959,39 @@ function updateMarqueeSpeed() {
 updateMarqueeSpeed();
 window.addEventListener('resize', updateMarqueeSpeed);
 </script>
+	 <script>
+// QR Code 專用入口
+window.addEventListener('load', function () {
+
+    if (window.location.hash === '#preview') {
+
+        // 自動開啟 3D 預覽
+        document.getElementById('openPreviewBtn').click();
+
+        // 自動展開型態轉換步驟
+        const steps = document.getElementById('animationSteps');
+
+        if (!steps.classList.contains('show')) {
+            document.getElementById('giftViewBtn').click();
+        }
+
+        window.dispatchEvent(new Event('resize'));
+
+    }
+
+});
+
+// 返回網站時清除預覽網址
+document.getElementById('closePreviewBtn')
+    .addEventListener('click', function () {
+
+        if (window.location.hash === '#preview') {
+            history.replaceState(
+                null, '', window.location.pathname
+            );
+        }
+
+    });
+</script>
  </body>
 </html>
