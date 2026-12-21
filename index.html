@@ -3287,7 +3287,7 @@ img {
         </div>
       <div class="product-info">
     <div class="product-info-text">
-        <h3>款式一 插底盒</h3>
+        <h3>款式一 雙型態禮盒</h3>
         <p>適合餅乾、鳳梨酥、蛋捲等單品或長條型糕點</p>
     </div>
 
@@ -3371,7 +3371,7 @@ img {
     <label for="boxStyle">包裝款式</label>
 
 <select id="boxStyle">
-    <option value="style1">款式一 插底盒</option>
+    <option value="style1">款式一 雙型態禮盒</option>
     <option value="style2">款式二 雙開門式禮盒</option>
 </select>
 
@@ -5226,7 +5226,7 @@ const modelConfigs = {
 
 };
 
-// 預設使用插底盒
+// 預設使用雙型態禮盒
 let currentModel = 'box';
 
 let stepTargets = modelConfigs[currentModel].steps;
@@ -5495,7 +5495,7 @@ document.getElementById('boxStyleHint').textContent =
     const switchTitle =
         modelSwitch.previousElementSibling;
 
-    // 款式一：插底盒
+    // 款式一：雙型態禮盒
     if (selectedStyle === 'style1') {
 
         modelSwitch.style.display = '';
